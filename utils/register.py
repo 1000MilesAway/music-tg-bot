@@ -5,7 +5,7 @@ from db.users import add_user, get_user
 
 from aiogram import BaseMiddleware
 from typing import Callable, Awaitable, Any
-from aiogram.types import Message, TelegramObject
+from aiogram.types import Message, TelegramObject, Update
 
 logger = logging.getLogger(__name__)
 
@@ -17,8 +17,8 @@ class UserCheckMiddleware(BaseMiddleware):
         data: dict[str, Any],
     ) -> Any:
         # Проверяем, что это сообщение (а не callback_query и т.д.)
-        if isinstance(event, Message):
-            message = event
+        if event.event_type == "message":
+            message = event.message
             try:
                 resp = get_user(message.from_user.id)
                 if resp.status_code == 404:

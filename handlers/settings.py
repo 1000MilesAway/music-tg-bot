@@ -32,12 +32,9 @@ def get_settings_kb(filter_srvc):
     return builder.as_markup()
 
 @settings_router.callback_query(F.data == "settings")  
-async def settings_menu(update: Message | CallbackQuery, state: FSMContext):
+async def settings_menu(update: CallbackQuery, state: FSMContext):
     try:
-        if isinstance(update, CallbackQuery):
-            message = update.message
-        else:
-            message = update
+        message = update.message
         user_data = get_user(message.chat.id).json()
         user_lang = message.from_user.language_code
         user_filters = eval(user_data["enabled_services"])

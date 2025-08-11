@@ -9,67 +9,37 @@ logger = logging.getLogger(__name__)
 
 def add_user(id, username, real_name, lang):
     # Создаем таблицу Users
-    
     data = {
         "tg_id": id,
         "username": username,
         "lang": lang
     }
-    response = requests.post(f"{API_URL}/users/tg", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
+    response = requests.post(f"{API_URL}/tg/users", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
     response.raise_for_status()
 
     
         
-def check_user_exist(id):
-    response = requests.get(f"{API_URL}/users/tg/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'})
+def get_user(id):
+    response = requests.get(f"{API_URL}/tg/users/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'})
     return response
 
 
 def get_user_sub(id):
-    try:
-        cursor.execute(f'''
-        SELECT sub, sub_time, tokens_left FROM Users WHERE id = {id}
-        ''')
-        sub, sub_time, tokens = cursor.fetchone()
-        return sub, sub_time, tokens
-    except Exception as ex:
-        logger.error(ex)
-        connection.rollback()
+    
+    response = get_user(id)
+    response.raise_for_status()
+    data = response.json()
+    return data["sub_id"], data["sub_expire"]
 
+def get_plans():
+    response = requests.get(f"{API_URL}/plans", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'})
+    response.raise_for_status()
+    data = response.json()
+    return data
 
-def minus_tokens(id, tokens):
-    try:
-        cursor.execute(f'''
-        UPDATE Users SET tokens_left = tokens_left - {tokens} WHERE id = {id}
-        ''')
-        connection.commit()
-    except Exception as ex:
-        logger.error(ex)
-        connection.rollback()
-
-def update_user_to_vip(id, sub):
-    try:
-        cursor.execute(f'''
-        UPDATE Users SET sub = '{sub}', sub_time = '{datetime.datetime.now() + datetime.timedelta(days=30)}' WHERE id = {id}
-        ''')
-        connection.commit()
-    except Exception as ex:
-        logger.error(ex)
-        connection.rollback()
-
-
-def set_user_sub(id, sub, date):
-    try:
-        cursor.execute(f'''
-        SELECT * FROM Users WHERE id = {id}
-        ''')
-        is_exist = cursor.fetchone()
-        if is_exist is None:
-            return False
-        else:
-            return True 
-    except Exception as ex:
-        logger.error(ex)
-        connection.rollback()
-        
-        
+def update_settings(id, setting):
+    data = {
+        "enabled_services": str(setting)
+    }
+    response = requests.put(f"{API_URL}/tg/users/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
+    return response

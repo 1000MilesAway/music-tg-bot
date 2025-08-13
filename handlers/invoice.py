@@ -49,9 +49,8 @@ def get_cancel_kb():
     return builder.as_markup()
 
 
-@invoice_router.message(Command(commands=["invoice"]))
 @invoice_router.callback_query(F.data == "buy")  
-async def custom_order_form(update: Message | CallbackQuery, state: FSMContext):
+async def custom_order_form(update: CallbackQuery, state: FSMContext):
     try:
         if isinstance(update, CallbackQuery):
             message = update.message

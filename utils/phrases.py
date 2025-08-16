@@ -3,9 +3,16 @@ translations = {
         "hello_prompt": 
 '''<b>Hi! I can translate music links for you.</b>
 Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube — and I’ll reply with matching links to the other platforms.''',
-        "invoice_prompt": "Placeholder",
+        "menu_prompt": "Welcome! Click the button:",
+        "invoice_prompt": "Select plan",
+        "settings_prompt": "Select the services where I will search for",
+        "proceed_payment_prompt": "Follow the link to pay",
+        "success_payment_prompt": "Success paymnet",
+        
 
         "cancel_button": "Back ⏪",
+        "payment_button": "Pay",
+
         "spotify_button": "Spotify",
         "yandex_button":  "Yandex Music",
         "deezer_button": "Deezer",
@@ -17,14 +24,22 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "sub_prompt": "Your subscription: ",
         "free": "Free",
         "vip": "VIP",
+
+
     },
     "ru": {
         "hello_prompt": 
 '''<b>Привет, я умею переводить ссылки на треки.</b>
 Просто пришли мне линк на spotify, apple music, yandex волна, deezer или youtube — я отвечу тебе ссылками на остальные стриминги''',
-        "invoice_prompt": "Placeholder",
+        "menu_prompt": "Добро пожаловать! Выберите действие:",
+        "invoice_prompt": "Выберите подписку",
+        "settings_prompt": "Выберите сервисы в которых я буду искать",
+        "proceed_payment_prompt": "Пройдите по ссылке чтобы оплатить",
+        "success_payment_prompt": "Оплачено успешно",
 
         "cancel_button": "Назад ⏪",
+        "payment_button": "Оплатить",
+
         "spotify_button": "Spotify",
         "yandex_button":  "Яндекс Музыка",
         "deezer_button": "Deezer",

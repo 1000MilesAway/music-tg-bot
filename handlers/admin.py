@@ -1,21 +1,13 @@
 import logging
-
-from aiogram import Router
-from aiogram.types import Message
-from aiogram.filters import Command
-from aiogram.utils.keyboard import InlineKeyboardMarkup
-from aiogram.types import InlineKeyboardButton
 import io
 import csv
-from datetime import datetime, timedelta
-from aiogram.types import Message, FSInputFile, BufferedInputFile
-# from utils.ai import ai_request
+
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.types import Message, BufferedInputFile
 from utils.phrases import get_translation
-# from db.users import add_user
-# from db.users import get_user_sub
 from db.admin import get_daily_log
 
-import os
 logger = logging.getLogger(__name__)
 
 

@@ -1,6 +1,4 @@
 import logging
-import asyncio
-import datetime
 import requests
 
 from aiogram import F, Router
@@ -15,30 +13,12 @@ logger = logging.getLogger(__name__)
 chat_router = Router()
 
 
-
-# def is_valid(message):
-#     if message.from_user.id in ADMIN_ID:
-#         return True
-#     sub, sub_time, tokens = get_user_sub(message.from_user.id)
-#     if sub == "free":
-#         if tokens > 0: #ВЕРНУТЬ ОБРАТНО
-#             return True
-#         else:
-#             return False
-#     if sub == "vip":
-#         cur_date = datetime.datetime.now()
-#         if sub_time > cur_date:
-#             return True
-#         else:
-#             return False
-
 def get_kb(user_lang, urls):
     buttons = []
     for name, url in urls.items():
         text = get_translation(f"{name}_button", user_lang)
         if url is None:
             text += get_translation("not_found", user_lang)
-            # buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"{name}_button")])
             continue
         buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"{name}_button")]) #callback_data=f"{name}_button")
     kb = InlineKeyboardMarkup(

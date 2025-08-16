@@ -5,6 +5,7 @@ from aiogram import F, Router
 from aiogram.types import Message
 from aiogram.utils.keyboard import InlineKeyboardMarkup
 from aiogram.types import InlineKeyboardButton
+from aiogram.methods import send_message
 
 from utils.phrases import get_translation
 from utils.settings import API_URL, ACCESS_TOKEN
@@ -45,13 +46,14 @@ async def search_tracks(message: Message):
         await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
         error_msg = f"Ошибка API: {http_err.response.status_code}"
+        await message.answer(text=error_msg)
         if http_err.response.text:
             try:
                 error_data = http_err.response.json()
                 error_msg = error_data.get("detail", error_msg)
             except ValueError:
                 error_msg = http_err.response.text[:400]  # ограничиваем длину
-        await message.reply(text=error_msg)
+        await send_message.SendMessage(chat_id=***REMOVED***, text=error_msg)
 
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*album.*'))#F.regexp(r'.*album.*'))

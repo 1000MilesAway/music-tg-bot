@@ -12,6 +12,13 @@ from utils.settings import API_URL, ACCESS_TOKEN
 logger = logging.getLogger(__name__)
 chat_router = Router()
 
+domains = {
+        "spotify": "https://open.spotify.com",
+        "yandex":  "https://music.yandex.ru",
+        "deezer": "https://www.deezer.com",
+        "youtube": "https://music.youtube.com",
+        "apple": "https://music.apple.com",
+}
 
 def get_kb(user_lang, urls):
     buttons = []
@@ -19,7 +26,8 @@ def get_kb(user_lang, urls):
         text = get_translation(f"{name}_button", user_lang)
         if url is None:
             text += get_translation("not_found", user_lang)
-            continue
+            url = domains[name]
+            # continue
         buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"{name}_button")]) #callback_data=f"{name}_button")
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)

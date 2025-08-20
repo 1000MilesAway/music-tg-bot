@@ -8,6 +8,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "settings_prompt": "Select the services where I will search for",
         "proceed_payment_prompt": "Follow the link to pay",
         "success_payment_prompt": "Success paymnet",
+        "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment. And you can also refer a friend and get n search requests.(To be implemented)",
         
 
         "cancel_button": "Back ⏪",
@@ -36,6 +37,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "settings_prompt": "Выберите сервисы в которых я буду искать",
         "proceed_payment_prompt": "Пройдите по ссылке чтобы оплатить",
         "success_payment_prompt": "Оплачено успешно",
+        "quota_exceed_prompt": "Друг, ты использовал свои бесплатные 30 переводов. С этого момента я буду работать за оплату. А еще ты можешь привести друга и получить n запросов на поиск.(To be implemented)",
 
         "cancel_button": "Назад ⏪",
         "payment_button": "Оплатить",

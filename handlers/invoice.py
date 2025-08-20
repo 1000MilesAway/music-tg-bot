@@ -89,7 +89,7 @@ async def payment(callback: CallbackQuery, state: FSMContext):
         await callback.message.edit_text(text=get_translation("proceed_payment_prompt", user_lang), reply_markup=get_payment_kb(payment_url, user_lang))
 
         await state.update_data(payment_id=payment_id)
-        await state.set_state(PaymentState.checking_payment)
+        # await state.set_state(PaymentState.checking_payment)
         
 
         while True:
@@ -102,24 +102,24 @@ async def payment(callback: CallbackQuery, state: FSMContext):
     except Exception as ex:
         logger.error(ex)
 
-@invoice_router.message(PaymentState.checking_payment)
-async def check_payment(message: Message, state: FSMContext):
-    try:
-        state_data = await state.get_data()
-        user_data = state_data.get("user_data")
-        user_lang = user_data["lang"]
+# @invoice_router.message(PaymentState.checking_payment)
+# async def check_payment(message: Message, state: FSMContext):
+#     try:
+#         state_data = await state.get_data()
+#         user_data = state_data.get("user_data")
+#         user_lang = user_data["lang"]
         
-        sub, sub_time = get_user_sub(message.from_user.id) 
+#         sub, sub_time = get_user_sub(message.from_user.id) 
         
-        if sub > 1:
-            # Обновляем статус пользователя
-            await message.answer(get_translation("payment_success", user_lang))
-            await state.clear()
+#         if sub > 1:
+#             # Обновляем статус пользователя
+#             await message.answer(get_translation("payment_success", user_lang))
+#             await state.clear()
             
-    except Exception as ex:
-        logger.error(ex)
-        await message.answer(get_translation("payment_check_error", user_lang))
-        await state.clear()
+#     except Exception as ex:
+#         logger.error(ex)
+#         await message.answer(get_translation("payment_check_error", user_lang))
+#         await state.clear()
 
 
 # @invoice_router.callback_query(F.data == "cancel_invoice")

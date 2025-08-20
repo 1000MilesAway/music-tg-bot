@@ -35,6 +35,14 @@ def get_kb(user_lang, urls):
     
     return kb
 
+def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
+    buttons = [
+        [InlineKeyboardButton(text="🛒 Купить", callback_data="buy")],
+        [InlineKeyboardButton(text="🔗 Поделиться", callback_data="share")],
+        [InlineKeyboardButton(text=get_translation("cancel_button", user_lang), callback_data="menu")]
+    ]
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*'))
 async def search_tracks(message: Message):
     user_id = message.from_user.id
@@ -45,6 +53,9 @@ async def search_tracks(message: Message):
         urls, text, image = api_search_tracks(message_text, user_id)
         await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
+        if http_err.response.status_code == 402:
+            await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
+            return
         error_msg = f"Ошибка API: {http_err.response.status_code}"
         await message.answer(text=error_msg)
         if http_err.response.text:
@@ -66,6 +77,9 @@ async def search_albums(message: Message):
         urls, text, image = api_search_albums(message_text, user_id)
         await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
+        if http_err.response.status_code == 402:
+            await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
+            return
         error_msg = f"Ошибка API: {http_err.response.status_code}"
         if http_err.response.text:
             try:

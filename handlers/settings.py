@@ -33,6 +33,7 @@ async def settings_menu(update: CallbackQuery, state: FSMContext):
         user_lang = user_data["lang"]
         user_filters = eval(user_data["enabled_services"])
         await state.update_data(user_filters=user_filters)
+        await state.update_data(user_lang=user_lang)
 
         await message.edit_text(text=get_translation("settings_prompt", user_lang), reply_markup=get_settings_kb(user_filters))
 
@@ -43,11 +44,11 @@ async def settings_menu(update: CallbackQuery, state: FSMContext):
 @settings_router.callback_query(F.data.regexp(r"^switch_(.+)_button$"))
 async def settings_swtich(callback: CallbackQuery, state: FSMContext):
     try:
-        user_lang = callback.from_user.language_code
+        # user_lang = callback.from_user.language_code
         srvc = callback.data.split("_")[1]
 
         user_data = await state.get_data()
-        user_lang = user_data["lang"]
+        user_lang = user_data["user_lang"]
         user_filters = user_data.get("user_filters")
 
         user_filters[srvc] = 0 if user_filters[srvc] else 1

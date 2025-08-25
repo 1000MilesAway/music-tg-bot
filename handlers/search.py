@@ -2,10 +2,13 @@ import logging
 import requests
 
 from aiogram import F, Router
-from aiogram.types import Message
+from aiogram.types import Message, CallbackQuery
 from aiogram.utils.keyboard import InlineKeyboardMarkup
 from aiogram.types import InlineKeyboardButton
 from aiogram.methods import send_message
+from aiogram.utils.deep_linking import create_deep_link, decode_payload
+from aiogram.filters import Command
+from aiogram.filters import CommandStart, CommandObject
 
 from utils.phrases import get_translation
 from utils.settings import API_URL, ACCESS_TOKEN
@@ -29,11 +32,26 @@ def get_kb(user_lang, urls):
             text += get_translation("not_found", user_lang)
             url = domains[name]
             # continue
-        buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"{name}_button")]) #callback_data=f"{name}_button")
+        buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"search_{name}_button")]) #callback_data=f"{name}_button")
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)
     
     return kb
+
+# def get_kb(user_lang, urls):
+#     buttons = []
+#     for name, url in urls.items():
+#         text = get_translation(f"{name}_button", user_lang)
+#         if url is None:
+#             text += get_translation("not_found", user_lang)
+#             url = domains[name]
+#             # continue
+#         url = create_deep_link("pixera_alert_bot", 'start', f"1234", encode=True)
+#         buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"search_{name}_button")]) #callback_data=f"{name}_button")
+#     kb = InlineKeyboardMarkup(
+#     inline_keyboard=buttons)
+    
+#     return kb
 
 def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
@@ -42,6 +60,12 @@ def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text=get_translation("cancel_button", user_lang), callback_data="menu")]
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+# @chat_router.message(CommandStart(deep_link=True))
+# async def handler(message: Message, command: CommandObject):
+#     args = command.args
+#     payload = decode_payload(args)
+#     await message.answer(f"Your payload: {payload}")
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*'))
 async def search_tracks(message: Message):
@@ -89,6 +113,38 @@ async def search_albums(message: Message):
                 error_msg = http_err.response.text[:400]  # ограничиваем длину
         await message.reply(text=error_msg)
 
+@chat_router.message(F.text)#F.regexp(r'.*album.*'))
+async def search_custom(message: Message):
+    user_id = message.from_user.id
+    user_lang = message.from_user.language_code
+    message_text = message.text
+
+    try:
+        urls, image = api_search_custom(message_text, user_id)
+        await message.reply_photo(photo=image, caption=message_text.capitalize(), reply_markup=get_kb(user_lang, urls))
+    except requests.exceptions.HTTPError as http_err:
+        if http_err.response.status_code == 402:
+            await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
+            return
+        error_msg = f"Ошибка API: {http_err.response.status_code}"
+        if http_err.response.text:
+            try:
+                error_data = http_err.response.json()
+                error_msg = error_data.get("detail", error_msg)
+            except ValueError:
+                error_msg = http_err.response.text[:400]  # ограничиваем длину
+        await message.reply(text=error_msg)
+
+
+@chat_router.callback_query(F.data.regexp(r"^search_(.+)_button$"))
+# @chat_router.callback_query(F.data == 'search_yandex_button')
+async def track_click(callback: CallbackQuery):
+    try:
+        srv = callback.data.split("_")[1]
+        logger.info(f"{srv}: Click!")
+        
+    except Exception as ex:
+        logger.error(ex)
 
 def api_search_tracks(link, id):
     """Отправляет ссылку в ваш API"""
@@ -137,6 +193,28 @@ def api_search_albums(link, id):
                 urls[srv] = None
         urls[result['track_data']['srv']] = link
         return urls, text, image
+
+def api_search_custom(link, id):
+    """Отправляет ссылку в ваш API"""
+    if 1:
+        response = requests.post(f"{API_URL}/search/custom", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
+        response.raise_for_status()
+        result = response.json()
+
+
+        for _, data in result["services_data"].items():
+            if data["image"]:
+                image = data["image"]
+                break
+
+        urls = {}
+        for srv, data in result["services_data"].items():
+            if data:
+                urls[srv] = data["url"]
+            else:
+                urls[srv] = None
+        # urls[result['track_data']['srv']] = link
+        return urls, image
 
     
 TEXT = {

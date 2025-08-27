@@ -152,8 +152,11 @@ def api_search_tracks(link, id):
         response = requests.post(f"{API_URL}/search/tracks", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
         response.raise_for_status()
         result = response.json()
-    
-        text = f"{result['track_data']['title']}\n{result['track_data']['artists'][0]}"
+        try:
+            text = f"{result['track_data']['title']}\n{result['track_data']['artists'][0]}"
+        except Exception as e:
+            logger.error(str(e))
+            text = "No name"
         image = result["track_data"]["image"]
         if image is None:
             for _, data in result["services_data"].items():

@@ -23,6 +23,11 @@ def get_user(id):
     response = requests.get(f"{API_URL}/tg/users/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'})
     return response
 
+def get_system_enabled_services():
+    response = requests.get(f"{API_URL}/services/enabled", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'})
+    response.raise_for_status()
+    data = response.json()
+    return data
 
 def get_user_sub(id):
     
@@ -37,9 +42,17 @@ def get_plans():
     data = response.json()
     return data
 
-def update_settings(id, setting):
+def add_srvc(id, setting):
     data = {
         "enabled_services": str(setting)
     }
-    response = requests.put(f"{API_URL}/tg/users/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
+    response = requests.post(f"{API_URL}/tg/users/services/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=setting)
+    return response
+
+
+def delete_srvc(id, setting):
+    data = {
+        "enabled_services": str(setting)
+    }
+    response = requests.delete(f"{API_URL}/tg/users/services/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=setting)
     return response

@@ -196,7 +196,8 @@ def api_search_albums(link, id):
                 urls[srv] = data["url"]
             else:
                 urls[srv] = None
-        urls[result['track_data']['srv']] = link
+        if result["track_data"].get("srv") is not None:
+            urls[result['track_data']['srv']] = link
         return urls, text, image
 
 def api_search_custom(link, id):

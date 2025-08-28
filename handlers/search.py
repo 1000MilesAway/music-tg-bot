@@ -23,6 +23,12 @@ domains = {
         "youtube": "https://music.youtube.com",
         "apple": "https://music.apple.com",
 }
+TEXT = {
+    "yandex": "Ссылка на яндекс музыку",
+    "spotify": "Ссылка на Spotify",
+    "deezer": "Ссылка на Deezer",
+    "youtube": "Ссылка на YouTube Music",
+}
 
 def get_kb(user_lang, urls):
     buttons = []
@@ -120,8 +126,11 @@ async def search_custom(message: Message):
     message_text = message.text
 
     try:
-        urls, image = api_search_custom(message_text, user_id)
-        await message.reply_photo(photo=image, caption=message_text.capitalize(), reply_markup=get_kb(user_lang, urls))
+        urls, text,  image = api_search_custom(message_text, user_id)
+        if urls != {}:
+            await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+        else:
+            await message.reply(text="Not found")
     except requests.exceptions.HTTPError as http_err:
         if http_err.response.status_code == 402:
             await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
@@ -207,7 +216,8 @@ def api_search_custom(link, id):
         response.raise_for_status()
         result = response.json()
 
-
+        text = f"{result['track_data']['album']}\n{result['track_data']['artists'][0]}"
+        image = result["track_data"]["image"]
         for _, data in result["services_data"].items():
             if data["image"]:
                 image = data["image"]
@@ -220,12 +230,6 @@ def api_search_custom(link, id):
             else:
                 urls[srv] = None
         # urls[result['track_data']['srv']] = link
-        return urls, image
+        return urls, text, image
 
     
-TEXT = {
-    "yandex": "Ссылка на яндекс музыку",
-    "spotify": "Ссылка на Spotify",
-    "deezer": "Ссылка на Deezer",
-    "youtube": "Ссылка на YouTube Music",
-}

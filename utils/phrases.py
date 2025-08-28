@@ -19,6 +19,12 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "deezer_button": "Deezer",
         "youtube_button": "YouTube Music",
         "apple_button": "Apple Music",
+        "amazon_button": "Amazon Music",
+        "shazam_button": "Shazam",
+        "bandcamp_button": "Bandcamp",
+        "soundcloud_button": "Soundcloud",
+        "tidal_button": "Tidal",
+
 
         "not_found": ": not found",
         
@@ -47,6 +53,11 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "deezer_button": "Deezer",
         "youtube_button": "YouTube Music",
         "apple_button": "Apple Music",
+        "amazon_button": "Amazon Music",
+        "shazam_button": "Shazam",
+        "bandcamp_button": "Bandcamp",
+        "soundcloud_button": "Soundcloud",
+        "tidal_button": "Tidal",
 
         "not_found": ": не найдено",
 

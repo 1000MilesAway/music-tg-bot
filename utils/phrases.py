@@ -24,9 +24,11 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "bandcamp_button": "Bandcamp",
         "soundcloud_button": "Soundcloud",
         "tidal_button": "Tidal",
+        "mts_button": "MTS Music",
 
 
         "not_found": ": not found",
+        "not_found_url": "Not found",
         
         "sub_prompt": "Your subscription: ",
         "free": "Free",
@@ -58,9 +60,11 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "bandcamp_button": "Bandcamp",
         "soundcloud_button": "Soundcloud",
         "tidal_button": "Tidal",
+        "mts_button": "МТС Музыка",
 
         "not_found": ": не найдено",
-
+        "not_found_url": "Не найдено",
+        
         "cancel_prompt": "Отменено",
         
         "sub_prompt": "Ваша подписка: ",

@@ -95,6 +95,8 @@ async def search_tracks(message: Message):
             except ValueError:
                 error_msg = http_err.response.text[:400]  # ограничиваем длину
         await send_message.SendMessage(chat_id=***REMOVED***, text=error_msg)
+    except ModuleNotFoundError:
+        await message.reply(text=get_translation("not_found_url", user_lang))
 
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*album.*'))#F.regexp(r'.*album.*'))
@@ -161,6 +163,8 @@ def api_search_tracks(link, id):
         response = requests.post(f"{API_URL}/search/tracks", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
         response.raise_for_status()
         result = response.json()
+        if not result:
+            raise ModuleNotFoundError
         try:
             text = f"{result['track_data']['title']}\n{result['track_data']['artists'][0]}"
         except Exception as e:

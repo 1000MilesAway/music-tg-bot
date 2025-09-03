@@ -63,7 +63,7 @@ def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
         [InlineKeyboardButton(text="🛒 Купить", callback_data="buy")],
         [InlineKeyboardButton(text="🔗 Поделиться", callback_data="share")],
-        [InlineKeyboardButton(text=get_translation("cancel_button", user_lang), callback_data="menu")]
+        [InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")]
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
@@ -73,7 +73,7 @@ def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
 #     payload = decode_payload(args)
 #     await message.answer(f"Your payload: {payload}")
 
-@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*'))
+@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*'))
 async def search_tracks(message: Message):
     user_id = message.from_user.id
     user_lang = message.from_user.language_code
@@ -127,6 +127,10 @@ async def search_custom(message: Message):
     user_lang = message.from_user.language_code
     message_text = message.text
 
+    if message_text.startswith("https"):
+        await message.reply(text=get_translation("invalid_link",user_lang))
+        return
+
     try:
         urls, text,  image = api_search_custom(message_text, user_id)
         if urls != {}:
@@ -147,15 +151,15 @@ async def search_custom(message: Message):
         await message.reply(text=error_msg)
 
 
-@chat_router.callback_query(F.data.regexp(r"^search_(.+)_button$"))
-# @chat_router.callback_query(F.data == 'search_yandex_button')
-async def track_click(callback: CallbackQuery):
-    try:
-        srv = callback.data.split("_")[1]
-        logger.info(f"{srv}: Click!")
+# @chat_router.callback_query(F.data.regexp(r"^search_(.+)_button$"))
+# # @chat_router.callback_query(F.data == 'search_yandex_button')
+# async def track_click(callback: CallbackQuery):
+#     try:
+#         srv = callback.data.split("_")[1]
+#         logger.info(f"{srv}: Click!")
         
-    except Exception as ex:
-        logger.error(ex)
+#     except Exception as ex:
+#         logger.error(ex)
 
 def api_search_tracks(link, id):
     """Отправляет ссылку в ваш API"""

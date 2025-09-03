@@ -11,7 +11,8 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment. And you can also refer a friend and get n search requests.(To be implemented)",
         
 
-        "cancel_button": "Back ⏪",
+        "back_button": "Back ⏪",
+        "cancel_button": "Cancel ❌",
         "payment_button": "Pay",
 
         "spotify_button": "Spotify",
@@ -29,11 +30,15 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
 
         "not_found": ": not found",
         "not_found_url": "Not found",
+        "invalid_link": "Invalid link format",
         
         "sub_prompt": "Your subscription: ",
         "free": "Free",
         "vip": "VIP",
 
+        "feedback_prompt": "📝 Please write your feedback or suggestion. We appreciate your opinion!",
+        "feedback_thanks": "✅ Thank you for your feedback! We will definitely review it.",
+        "feedback_cancelled": "❌ Feedback submission cancelled."
 
     },
     "ru": {
@@ -47,7 +52,8 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "success_payment_prompt": "Оплачено успешно",
         "quota_exceed_prompt": "Друг, ты использовал свои бесплатные 30 переводов. С этого момента я буду работать за оплату. А еще ты можешь привести друга и получить n запросов на поиск.(To be implemented)",
 
-        "cancel_button": "Назад ⏪",
+        "back_button": "Назад ⏪",
+        "cancel_button": "Отмена ❌",
         "payment_button": "Оплатить",
 
         "spotify_button": "Spotify",
@@ -64,12 +70,17 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
 
         "not_found": ": не найдено",
         "not_found_url": "Не найдено",
+        "invalid_link": "Некоректный формат ссылки",
         
         "cancel_prompt": "Отменено",
         
         "sub_prompt": "Ваша подписка: ",
         "free": "Бесплатная",
         "vip": "VIP",
+
+        "feedback_prompt": "📝 Пожалуйста, напишите ваш отзыв или предложение. Мы ценим ваше мнение!",
+        "feedback_thanks": "✅ Спасибо за ваш отзыв! Мы обязательно его рассмотрим.",
+        "feedback_cancelled": "❌ Отправка фидбека отменена.",
     }
 }
 

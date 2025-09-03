@@ -50,7 +50,7 @@ def get_payment_kb(url, user_lang):
 
 def get_cancel_kb(user_lang):
     builder = InlineKeyboardBuilder()  
-    builder.button(text=get_translation("cancel_button", user_lang), callback_data="menu")
+    builder.button(text=get_translation("back_button", user_lang), callback_data="menu")
     return builder.as_markup()
 
 

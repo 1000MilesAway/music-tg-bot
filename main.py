@@ -12,6 +12,7 @@ from handlers.invoice import invoice_router
 from handlers.menu import menu_router
 from handlers.settings import settings_router
 from handlers.admin import admin_router
+from handlers.feedback import feedback_router
 
 from utils.settings import TG_TOKEN
 from utils.register import UserCheckMiddleware
@@ -22,24 +23,29 @@ logger = logging.getLogger(__name__)
 dp = Dispatcher()
 
 dp.update.outer_middleware(UserCheckMiddleware()) 
+dp.include_router(feedback_router)
 dp.include_router(menu_router)
 dp.include_router(settings_router)
 dp.include_router(invoice_router)
 dp.include_router(chat_router)
 dp.include_router(admin_router)
 
+
 ADMIN_ID = [***REMOVED***]
 async def main():
     commands = [
         BotCommand(command="start", description="Start"),
+        BotCommand(command="feedback", description="Leave feedback"),
+
     ]
     
     commands_ru = [
         BotCommand(command="start", description="Начать общение"),
+        BotCommand(command="feedback", description="Связаться"),
     ]
     
     commands_admin = [
-        BotCommand(command="daily_log", description="LOG"),
+        # BotCommand(command="daily_log", description="LOG"),
     ]
     bot = Bot(token=TG_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await bot.set_my_commands(commands, language_code="en")

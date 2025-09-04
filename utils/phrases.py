@@ -93,5 +93,6 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube â
 
 def get_translation(key, language_code):
     # Default to English if language is not supported
-    lang = language_code if language_code in translations else "en"
+    # lang = language_code if language_code in translations else "en"
+    lang = "ru"
     return translations[lang].get(key, key)

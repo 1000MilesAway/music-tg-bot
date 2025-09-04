@@ -14,7 +14,7 @@ from handlers.settings import settings_router
 from handlers.admin import admin_router
 from handlers.feedback import feedback_router
 
-from utils.settings import TG_TOKEN
+from utils.settings import TG_TOKEN, ADMIN_ID
 from utils.register import UserCheckMiddleware
 
 
@@ -31,7 +31,6 @@ dp.include_router(chat_router)
 dp.include_router(admin_router)
 
 
-ADMIN_ID = [***REMOVED***]
 async def main():
     commands = [
         BotCommand(command="start", description="Start"),

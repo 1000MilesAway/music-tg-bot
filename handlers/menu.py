@@ -5,6 +5,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.types import CallbackQuery
 
 from utils.phrases import get_translation
+from db.users import get_user
 
 menu_router = Router()
 
@@ -24,4 +25,6 @@ async def cmd_start(message: types.Message):
 @menu_router.callback_query(F.data == "menu")  
 async def menu_callback(callback: CallbackQuery):
     user_id = callback.message.chat.id
-    await callback.message.edit_text("Добро пожаловать! Выберите действие:", reply_markup=get_main_menu_kb())
+    user_data = get_user(user_id).json()
+    user_lang = user_data["lang"]
+    await callback.message.edit_text(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb())

@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TG_TOKEN = os.getenv('TG_TOKEN', '***REMOVED***')
-# ADMIN_ID = [int(i) for i in os.getenv('ADMIN_ID').strip().split(',')]
+ADMIN_ID = [***REMOVED***, ***REMOVED***]
 DELAY = os.getenv('DELAY', 5)
 
 IS_PROD = os.getenv("IS_PROD", False)

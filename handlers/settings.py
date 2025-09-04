@@ -30,14 +30,14 @@ class Settings(StatesGroup):
 #     # builder.adjust(*[2] * (len(filter_srvc) // 2 + 1), 1)
 #     return builder.as_markup()
 
-def get_settings_kb(filter_srvc, system_services):  
+def get_settings_kb(filter_srvc, system_services, user_lang):  
     buttons = []
     for i, sys_srvc in enumerate(system_services):
         if sys_srvc["id"] in [x["id"] for x in  filter_srvc]:
-            text = f"✅ {sys_srvc['name']}"
+            text = f"✅ {get_translation(sys_srvc['name']+'_button', user_lang)}"
             buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{i}_button")])
         else:
-            text = f"❌ {sys_srvc['name']}"
+            text = f"❌ {get_translation(sys_srvc['name']+'_button', user_lang)}"
             buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{i}_button")])
 
     buttons.append([InlineKeyboardButton(text="Menu", callback_data="menu")])
@@ -56,7 +56,7 @@ async def settings_menu(update: CallbackQuery, state: FSMContext):
         await state.update_data(user_filters=user_filters)
         await state.update_data(user_lang=user_lang)
         await state.update_data(system_services=system_services)
-        await message.edit_text(text=get_translation("settings_prompt", user_lang), reply_markup=get_settings_kb(user_filters, system_services))
+        await message.edit_text(text=get_translation("settings_prompt", user_lang), reply_markup=get_settings_kb(user_filters, system_services, user_lang))
 
         
     except Exception as ex:

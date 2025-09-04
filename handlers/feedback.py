@@ -6,9 +6,9 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 
 from utils.phrases import get_translation
-
+from utils.settings import ADMIN_ID
 logger = logging.getLogger(__name__)
-ADMIN_ID = ***REMOVED***
+
 
 feedback_router = Router()
 
@@ -57,7 +57,8 @@ async def process_feedback(message: Message, state: FSMContext, bot):
         feedback_text += f"\n⏰ Время: {message.date.strftime('%Y-%m-%d %H:%M:%S')}"
 
         # Отправляем админу
-        await bot.send_message(ADMIN_ID, feedback_text)
+        for i in ADMIN_ID:
+            await bot.send_message(i, feedback_text)
         
         # Подтверждаем пользователю
         await message.reply(

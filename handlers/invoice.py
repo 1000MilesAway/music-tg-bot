@@ -39,7 +39,7 @@ def get_invoice_kb(plans, user_lang):
             text = "month" if plan["amount"] == 1 else "months"
             text += f" | {plan['total_price']} RUB"
         buttons.append([InlineKeyboardButton(text=f"{plan['amount']} {text}", callback_data=f"buy_{plan['id']}_button")])
-    buttons.append([InlineKeyboardButton(text=get_translation("cancel_button", user_lang), callback_data="menu")])
+    buttons.append([InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")])
   
     kb = InlineKeyboardMarkup(inline_keyboard=buttons)
     

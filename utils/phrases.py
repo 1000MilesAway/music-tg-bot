@@ -4,7 +4,7 @@ translations = {
 '''<b>Hi! I can translate music links for you.</b>
 Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube — and I’ll reply with matching links to the other platforms.''',
         "menu_prompt": "Welcome! Click the button:",
-        "invoice_prompt": "Select plan",
+        "invoice_prompt": "The first 50 links are processed by Linkulus for free, to continue using the service, pay for one of the subscription options:",
         "settings_prompt": "Select the services where I will search for",
         "proceed_payment_prompt": "Follow the link to pay",
         "success_payment_prompt": "Success paymnet",
@@ -35,6 +35,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "sub_prompt": "Your subscription: ",
         "free": "Free",
         "vip": "VIP",
+        "already_vip": "You already have a subscription",
 
         "feedback_prompt": "📝 Please write your feedback or suggestion. We appreciate your opinion!",
         "feedback_thanks": "✅ Thank you for your feedback! We will definitely review it.",
@@ -42,11 +43,14 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
 
     },
     "ru": {
-        "hello_prompt": 
-'''<b>Привет, я умею переводить ссылки на треки.</b>
-Просто пришли мне линк на spotify, apple music, yandex волна, deezer или youtube — я отвечу тебе ссылками на остальные стриминги''',
-        "menu_prompt": "Добро пожаловать! Выберите действие:",
-        "invoice_prompt": "Выберите подписку",
+        "menu_prompt": 
+'''<b>Linkulus находит ссылки на треки, синглы и альбомы на всех музыкальных стримингах.</b>
+
+Сейчас поддерживаются Spotify, Apple Music, Youtube, Yandex Волна, Amazon Music, Soundcloud, Tik Tok, Deezer, Tidal и многие другие. Просто пришлите ссылку на музыку на любой из этих платформ или напишите имя артиста и название композиции.
+
+В настройках вы можете выбрать сервисы, на которых я буду искать музыку.''',
+        # "menu_prompt": "Добро пожаловать! Выберите действие:",
+        "invoice_prompt": "Первые 50 ссылок Linkulus обрабатывает бесплатно, если вы хотите пользоваться сервисом без ограничений, оплатите один из вариантов подписки:",
         "settings_prompt": "Выберите сервисы в которых я буду искать",
         "proceed_payment_prompt": "Пройдите по ссылке чтобы оплатить",
         "success_payment_prompt": "Оплачено успешно",
@@ -77,6 +81,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "sub_prompt": "Ваша подписка: ",
         "free": "Бесплатная",
         "vip": "VIP",
+        "already_vip": "У вас уже имеется подписка",
 
         "feedback_prompt": "📝 Пожалуйста, напишите ваш отзыв или предложение. Мы ценим ваше мнение!",
         "feedback_thanks": "✅ Спасибо за ваш отзыв! Мы обязательно его рассмотрим.",

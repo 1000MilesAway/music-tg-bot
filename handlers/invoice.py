@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 
 from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
-from aiogram.utils.keyboard import InlineKeyboardBuilder
+from aiogram.utils.keyboard import InlineKeyboardBuilder, InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.types import Message, CallbackQuery
 from aiogram.fsm.state import State, StatesGroup
 from yookassa import Configuration, Payment
@@ -24,7 +24,8 @@ class PaymentState(StatesGroup):
     checking_payment = State()
 
 def get_invoice_kb(plans, user_lang):  
-    builder = InlineKeyboardBuilder()  
+    # builder = InlineKeyboardBuilder()  
+    buttons = []
     for plan in plans:
         if user_lang == "ru":
             if plan["amount"] == 1:
@@ -33,12 +34,23 @@ def get_invoice_kb(plans, user_lang):
                 text = "месяца"
             else:
                 text = "месяцев"
+            text += f" | {plan['total_price']} руб."
         else:
             text = "month" if plan["amount"] == 1 else "months"
-        builder.button(text=f"{plan['amount']} {text}", callback_data=f"buy_{plan['id']}_button")  
-    builder.button(text=get_translation("cancel_button", user_lang), callback_data="menu")
+            text += f" | {plan['total_price']} RUB"
+        buttons.append([InlineKeyboardButton(text=f"{plan['amount']} {text}", callback_data=f"buy_{plan['id']}_button")])
+    buttons.append([InlineKeyboardButton(text=get_translation("cancel_button", user_lang), callback_data="menu")])
   
-    return builder.as_markup()
+    kb = InlineKeyboardMarkup(inline_keyboard=buttons)
+    
+    return kb
+def get_back_kb(user_lang):  
+    buttons = []
+
+    buttons.append([InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")])
+    kb = InlineKeyboardMarkup(inline_keyboard=buttons)
+    
+    return kb
 
 def get_payment_kb(url, user_lang):  
     builder = InlineKeyboardBuilder()
@@ -68,7 +80,7 @@ async def custom_order_form(update: CallbackQuery, state: FSMContext):
             plans = get_plans()            
             await message.edit_text(text=get_translation("invoice_prompt", user_lang), reply_markup=get_invoice_kb(plans, user_lang))
         else:
-            await message.reply(get_translation("already_vip", user_lang))
+            await message.edit_text(get_translation("already_vip", user_lang), reply_markup=get_back_kb(user_lang))
         
     except Exception as ex:
         logger.error(ex)

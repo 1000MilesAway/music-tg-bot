@@ -52,8 +52,8 @@ async def main():
     
     
     commands_admin += commands_ru
-    for admin in ADMIN_ID:
-        await bot.set_my_commands(commands_admin, scope=BotCommandScopeChat(chat_id=admin))
+    # for admin in ADMIN_ID:
+    #     await bot.set_my_commands(commands_admin, scope=BotCommandScopeChat(chat_id=admin))
 
     await dp.start_polling(bot)
 

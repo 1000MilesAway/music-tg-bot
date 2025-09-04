@@ -40,7 +40,7 @@ def get_settings_kb(filter_srvc, system_services, user_lang):
             text = f"❌ {get_translation(sys_srvc['name']+'_button', user_lang)}"
             buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{i}_button")])
 
-    buttons.append([InlineKeyboardButton(text="Menu", callback_data="menu")])
+    buttons.append([InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")])
     kb = InlineKeyboardMarkup(inline_keyboard=buttons)
     
     return kb
@@ -84,7 +84,7 @@ async def settings_swtich(callback: CallbackQuery, state: FSMContext):
         await state.update_data(user_filters=user_filters)
 
 
-        await callback.message.edit_text(text=get_translation("settings_prompt", user_lang), reply_markup=get_settings_kb(user_filters, system_services))
+        await callback.message.edit_text(text=get_translation("settings_prompt", user_lang), reply_markup=get_settings_kb(user_filters, system_services, user_lang))
 
         await callback.answer()
     except Exception as ex:

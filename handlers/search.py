@@ -23,12 +23,7 @@ domains = {
         "youtube": "https://music.youtube.com",
         "apple": "https://music.apple.com",
 }
-TEXT = {
-    "yandex": "Ссылка на яндекс музыку",
-    "spotify": "Ссылка на Spotify",
-    "deezer": "Ссылка на Deezer",
-    "youtube": "Ссылка на YouTube Music",
-}
+
 
 def get_kb(user_lang, urls):
     buttons = []
@@ -44,20 +39,6 @@ def get_kb(user_lang, urls):
     
     return kb
 
-# def get_kb(user_lang, urls):
-#     buttons = []
-#     for name, url in urls.items():
-#         text = get_translation(f"{name}_button", user_lang)
-#         if url is None:
-#             text += get_translation("not_found", user_lang)
-#             url = domains[name]
-#             # continue
-#         url = create_deep_link("pixera_alert_bot", 'start', f"1234", encode=True)
-#         buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"search_{name}_button")]) #callback_data=f"{name}_button")
-#     kb = InlineKeyboardMarkup(
-#     inline_keyboard=buttons)
-    
-#     return kb
 
 def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
@@ -67,11 +48,6 @@ def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
-# @chat_router.message(CommandStart(deep_link=True))
-# async def handler(message: Message, command: CommandObject):
-#     args = command.args
-#     payload = decode_payload(args)
-#     await message.answer(f"Your payload: {payload}")
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*'))
 async def search_tracks(message: Message):
@@ -80,7 +56,7 @@ async def search_tracks(message: Message):
     message_text = message.text
 
     try:
-        urls, text, image = api_search_tracks(message_text, user_id)
+        urls, text, image = api_search(message_text, user_id, "track")
         await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
         if http_err.response.status_code == 402:
@@ -99,14 +75,14 @@ async def search_tracks(message: Message):
         await message.reply(text=get_translation("not_found_url", user_lang))
 
 
-@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*album.*'))#F.regexp(r'.*album.*'))
+@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*album.*|.*playlist.*'))#F.regexp(r'.*album.*'))
 async def search_albums(message: Message):
     user_id = message.from_user.id
     user_lang = message.from_user.language_code
     message_text = message.text
 
     try:
-        urls, text, image = api_search_albums(message_text, user_id)
+        urls, text, image = api_search(message_text, user_id, "album")
         await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
         if http_err.response.status_code == 402:
@@ -161,20 +137,23 @@ async def search_custom(message: Message):
 #     except Exception as ex:
 #         logger.error(ex)
 
-def api_search_tracks(link, id):
+def api_search(link, id, media_type="track"):
     """Отправляет ссылку в ваш API"""
     if 1:
-        response = requests.post(f"{API_URL}/search/tracks", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
+        response = requests.post(f"{API_URL}/search/{media_type}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
         response.raise_for_status()
         result = response.json()
         if not result:
             raise ModuleNotFoundError
         try:
-            text = f"{result['track_data']['title']}\n{result['track_data']['artists'][0]}"
+            if media_type == "track":
+                text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
+            elif media_type == "album":
+                text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
         except Exception as e:
             logger.error(str(e))
             text = "No name"
-        image = result["track_data"]["image"]
+        image = result["media_data"]["image"]
         if image is None:
             for _, data in result["services_data"].items():
                 if data["image"]:
@@ -188,56 +167,31 @@ def api_search_tracks(link, id):
             else:
                 urls[srv] = None
 
-        if result["track_data"].get("srv") is not None:
-            urls[result['track_data']['srv']] = link
+        if result["media_data"].get("srv") is not None:
+            urls[result['media_data']['srv']] = link
         return urls, text, image
-
-def api_search_albums(link, id):
-    """Отправляет ссылку в ваш API"""
-    if 1:
-        response = requests.post(f"{API_URL}/search/albums", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
-        response.raise_for_status()
-        result = response.json()
     
-        text = f"{result['track_data']['album']}\n{result['track_data']['artists'][0]}"
-        image = result["track_data"]["image"]
-        if image is None:
-            for _, data in result["services_data"].items():
-                if data["image"]:
-                    image = data["image"]
-                    break
-
-        urls = {}
-        for srv, data in result["services_data"].items():
-            if data:
-                urls[srv] = data["url"]
-            else:
-                urls[srv] = None
-        if result["track_data"].get("srv") is not None:
-            urls[result['track_data']['srv']] = link
-        return urls, text, image
 
 def api_search_custom(link, id):
     """Отправляет ссылку в ваш API"""
-    if 1:
-        response = requests.post(f"{API_URL}/search/custom", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
-        response.raise_for_status()
-        result = response.json()
+    response = requests.post(f"{API_URL}/search/custom", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
+    response.raise_for_status()
+    result = response.json()
 
-        text = f"{result['track_data']['album']}\n{result['track_data']['artists'][0]}"
-        image = result["track_data"]["image"]
-        for _, data in result["services_data"].items():
-            if data["image"]:
-                image = data["image"]
-                break
+    text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
+    image = result["media_data"]["image"]
+    for _, data in result["services_data"].items():
+        if data["image"]:
+            image = data["image"]
+            break
 
-        urls = {}
-        for srv, data in result["services_data"].items():
-            if data:
-                urls[srv] = data["url"]
-            else:
-                urls[srv] = None
-        # urls[result['track_data']['srv']] = link
-        return urls, text, image
+    urls = {}
+    for srv, data in result["services_data"].items():
+        if data:
+            urls[srv] = data["url"]
+        else:
+            urls[srv] = None
+    # urls[result['media_data']['srv']] = link
+    return urls, text, image
 
     

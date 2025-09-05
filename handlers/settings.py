@@ -46,9 +46,9 @@ def get_settings_kb(filter_srvc, system_services, user_lang):
     return kb
 
 @settings_router.callback_query(F.data == "settings")  
-async def settings_menu(update: CallbackQuery, state: FSMContext):
+async def settings_menu(callback: CallbackQuery, state: FSMContext):
     try:
-        message = update.message
+        message = callback.message
         user_data = get_user(message.chat.id).json()
         user_lang = user_data["lang"]
         user_filters = user_data["enabled_services"]
@@ -68,10 +68,11 @@ async def settings_swtich(callback: CallbackQuery, state: FSMContext):
         # user_lang = callback.from_user.language_code
         srvc = int(callback.data.split("_")[1])
 
-        user_data = await state.get_data()
-        user_lang = user_data["user_lang"]
-        user_filters = user_data.get("user_filters")
-        system_services = user_data.get("system_services")
+        message = callback.message
+        user_data = get_user(message.chat.id).json()
+        user_lang = user_data["lang"]
+        user_filters = user_data["enabled_services"]
+        system_services = get_system_enabled_services()
 
         if system_services[srvc] in user_filters:
             delete_srvc(callback.from_user.id, user_filters[srvc])

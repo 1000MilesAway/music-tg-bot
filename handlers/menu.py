@@ -11,9 +11,10 @@ menu_router = Router()
 
 def get_main_menu_kb() -> InlineKeyboardMarkup:
     buttons = [
-        [InlineKeyboardButton(text="🛒 Купить", callback_data="buy")],
+        [InlineKeyboardButton(text="⚙️ Настройки", callback_data="settings")],
         [InlineKeyboardButton(text="🔗 Поделиться", callback_data="share")],
-        [InlineKeyboardButton(text="⚙️ Настройки", callback_data="settings")]
+        [InlineKeyboardButton(text="🛒 Купить", callback_data="buy")],
+        
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 

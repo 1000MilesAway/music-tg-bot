@@ -51,8 +51,5 @@ def add_srvc(id, setting):
 
 
 def delete_srvc(id, setting):
-    data = {
-        "enabled_services": str(setting)
-    }
     response = requests.delete(f"{API_URL}/tg/users/services/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=setting)
     return response

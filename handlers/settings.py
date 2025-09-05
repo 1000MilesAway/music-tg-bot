@@ -35,10 +35,10 @@ def get_settings_kb(filter_srvc, system_services, user_lang):
     for i, sys_srvc in enumerate(system_services):
         if sys_srvc["id"] in [x["id"] for x in  filter_srvc]:
             text = f"✅ {get_translation(sys_srvc['name']+'_button', user_lang)}"
-            buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{i}_button")])
+            buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{sys_srvc['id']}_button")])
         else:
             text = f"❌ {get_translation(sys_srvc['name']+'_button', user_lang)}"
-            buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{i}_button")])
+            buttons.append([InlineKeyboardButton(text=text, callback_data=f"switch_{sys_srvc['id']}_button")])
 
     buttons.append([InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")])
     kb = InlineKeyboardMarkup(inline_keyboard=buttons)
@@ -74,12 +74,13 @@ async def settings_swtich(callback: CallbackQuery, state: FSMContext):
         user_filters = user_data["enabled_services"]
         system_services = get_system_enabled_services()
 
-        if system_services[srvc] in user_filters:
-            delete_srvc(callback.from_user.id, user_filters[srvc])
-            del user_filters[srvc]
+        service = next(filter(lambda x: x['id'] == srvc, system_services), None)
+        if service in user_filters:
+            delete_srvc(callback.from_user.id, service)
+            user_filters = list(filter(lambda x: x['id'] != srvc, user_filters))
         else:
-            add_srvc(callback.from_user.id, system_services[srvc])
-            user_filters.append(system_services[srvc])
+            add_srvc(callback.from_user.id, service)
+            user_filters.append(service)
 
 
         await state.update_data(user_filters=user_filters)

@@ -26,6 +26,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "soundcloud_button": "Soundcloud",
         "tidal_button": "Tidal",
         "mts_button": "MTS Music",
+        "tiktok_button": "TikTok",
 
 
         "not_found": ": not found",
@@ -71,6 +72,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "soundcloud_button": "Soundcloud",
         "tidal_button": "Tidal",
         "mts_button": "МТС Музыка",
+        "tiktok_button": "TikTok",
 
         "not_found": ": не найдено",
         "not_found_url": "Не найдено",

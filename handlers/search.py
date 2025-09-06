@@ -22,6 +22,15 @@ domains = {
         "deezer": "https://www.deezer.com",
         "youtube": "https://music.youtube.com",
         "apple": "https://music.apple.com",
+        "amazon": "https://music.amazon.com",
+        "tiktok": "https://tiktok.com",
+        "soundcloud": "https://soundcloud.com",
+        "tidal": "https://tidal.com/",
+        "bandcamp": "https://bandcamp.com/",
+        "shazam": "https://www.shazam.com",
+        "mts": "https://music.mts.ru"
+
+
 }
 
 
@@ -31,9 +40,9 @@ def get_kb(user_lang, urls):
         text = get_translation(f"{name}_button", user_lang)
         if url is None:
             text += get_translation("not_found", user_lang)
-            url = domains[name]
-            # continue
-        buttons.append([InlineKeyboardButton(url=url, text=text, callback_data=f"search_{name}_button")]) #callback_data=f"{name}_button")
+            url = domains.get(name, None)
+            if not url: continue
+        buttons.append([InlineKeyboardButton(url=url, text=text)]) #callback_data=f"{name}_button")
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)
     
@@ -139,37 +148,37 @@ async def search_custom(message: Message):
 
 def api_search(link, id, media_type="track"):
     """Отправляет ссылку в ваш API"""
-    if 1:
-        response = requests.post(f"{API_URL}/search/{media_type}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
-        response.raise_for_status()
-        result = response.json()
-        if not result:
-            raise ModuleNotFoundError
-        try:
-            if media_type == "track":
-                text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
-            elif media_type == "album":
-                text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
-        except Exception as e:
-            logger.error(str(e))
-            text = "No name"
-        image = result["media_data"]["image"]
-        if image is None:
-            for _, data in result["services_data"].items():
-                if data["image"]:
-                    image = data["image"]
-                    break
+    response = requests.post(f"{API_URL}/search/{media_type}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
+    response.raise_for_status()
+    result = response.json()
+    if not result:
+        raise ModuleNotFoundError
+    try:
+        if media_type == "track":
+            text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
+        elif media_type == "album":
+            text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
+    except Exception as e:
+        logger.error(str(e))
+        text = "No name"
 
-        urls = {}
-        for srv, data in result["services_data"].items():
-            if data:
-                urls[srv] = data["url"]
-            else:
-                urls[srv] = None
+    image = result["media_data"]["image"]
+    for _, data in result["services_data"].items():
+        if data is not None:
+            if data["image"]:
+                image = data["image"]
+                break
 
-        if result["media_data"].get("srv") is not None:
-            urls[result['media_data']['srv']] = link
-        return urls, text, image
+    urls = {}
+    for srv, data in result["services_data"].items():
+        if data:
+            urls[srv] = data["url"]
+        else:
+            urls[srv] = None
+
+    if result["media_data"].get("srv") is not None:
+        urls[result['media_data']['srv']] = link
+    return urls, text, image
     
 
 def api_search_custom(link, id):
@@ -181,9 +190,10 @@ def api_search_custom(link, id):
     text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
     image = result["media_data"]["image"]
     for _, data in result["services_data"].items():
-        if data["image"]:
-            image = data["image"]
-            break
+        if data is not None:
+            if data["image"]:
+                image = data["image"]
+                break
 
     urls = {}
     for srv, data in result["services_data"].items():

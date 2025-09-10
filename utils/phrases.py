@@ -28,7 +28,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "mts_button": "MTS Music",
         "tiktok_button": "TikTok",
 
-
+        "search_settings_button": "⚙️ Search settings",
         "not_found": ": not found",
         "not_found_url": "Not found",
         "invalid_link": "Invalid link format",
@@ -38,6 +38,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "vip": "VIP",
         "already_vip": "You already have a subscription",
 
+        "feedback_button": "📝 Leave feedback",
         "feedback_prompt": "📝 Please write your feedback or suggestion. We appreciate your opinion!",
         "feedback_thanks": "✅ Thank you for your feedback! We will definitely review it.",
         "feedback_cancelled": "❌ Feedback submission cancelled."
@@ -74,6 +75,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "mts_button": "МТС Музыка",
         "tiktok_button": "TikTok",
 
+        "search_settings_button": "⚙️ Настройки поиска",
         "not_found": ": не найдено",
         "not_found_url": "Не найдено",
         "invalid_link": "Некоректный формат ссылки",
@@ -85,6 +87,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "vip": "VIP",
         "already_vip": "У вас уже имеется подписка",
 
+        "feedback_button": "📝 Оставить отзыв",
         "feedback_prompt": "📝 Пожалуйста, напишите ваш отзыв или предложение. Мы ценим ваше мнение!",
         "feedback_thanks": "✅ Спасибо за ваш отзыв! Мы обязательно его рассмотрим.",
         "feedback_cancelled": "❌ Отправка фидбека отменена.",

@@ -11,7 +11,7 @@ from aiogram.filters import Command
 from aiogram.filters import CommandStart, CommandObject
 
 from utils.phrases import get_translation
-from utils.settings import API_URL, ACCESS_TOKEN
+from utils.settings import API_URL, ACCESS_TOKEN, BOT_USERNAME
 
 logger = logging.getLogger(__name__)
 chat_router = Router()
@@ -43,6 +43,9 @@ def get_kb(user_lang, urls):
             url = domains.get(name, None)
             if not url: continue
         buttons.append([InlineKeyboardButton(url=url, text=text)]) #callback_data=f"{name}_button")
+    
+    url = f"https://t.me/{BOT_USERNAME}?start=feedback"
+    buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), url=url)]) #callback_data="feedback"
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)
     
@@ -204,4 +207,68 @@ def api_search_custom(link, id):
     # urls[result['media_data']['srv']] = link
     return urls, text, image
 
+
+from utils.settings import IS_PROD
+if not IS_PROD:
+    import asyncio
+    from shazamio import Shazam
+    import tempfile
+    from pathlib import Path
+
+    async def recognize(filename):
+        shazam = Shazam()
+        out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
+        #   out = await shazam.recognize('sold_world.ogg')  # rust version, use this!
+        return out
+
     
+    @chat_router.message(F.voice)
+    async def search_voice(message: Message):
+        try:
+            user_id = message.from_user.id
+            user_lang = message.from_user.language_code
+            file_id = message.voice.file_id
+            file_info = await message.bot.get_file(file_id)
+            
+            # Создаем временный файл
+            with tempfile.NamedTemporaryFile(delete=False, suffix='.ogg') as temp_file:
+                temp_path = Path(temp_file.name)
+                await message.bot.download_file(file_info.file_path, temp_path)
+                
+                print(f"Временный файл создан: {temp_path}")
+                result = await recognize(temp_path)
+                
+                # Здесь можно обработать файл (конвертировать, распознать речь и т.д.)
+                # ...
+                
+            # Удаляем временный файл после обработки
+            temp_path.unlink()
+            
+            if result.get("track", None):
+                message_text = result["track"]["url"]
+                message_text = "/".join(message_text.split("/")[:-1])
+                message_text = message_text.replace("www.", "")
+                try:
+                    urls, text, image = api_search(message_text, user_id, "album")
+                    await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+                except requests.exceptions.HTTPError as http_err:
+                    if http_err.response.status_code == 402:
+                        await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
+                        return
+                    error_msg = f"Ошибка API: {http_err.response.status_code}"
+                    if http_err.response.text:
+                        try:
+                            error_data = http_err.response.json()
+                            error_msg = error_data.get("detail", error_msg)
+                        except ValueError:
+                            error_msg = http_err.response.text[:400]  # ограничиваем длину
+                    await message.reply(text=error_msg)
+                
+                await message.answer(text)
+            else:
+                await message.answer("Не распознано")
+            
+        except Exception as e:
+            print(f"Ошибка: {e}")
+            await message.answer("Ошибка обработки голосового сообщения")
+

@@ -7,11 +7,18 @@ from aiogram.types import CallbackQuery
 from utils.phrases import get_translation
 from db.users import get_user
 
+from aiogram.filters import Command
+from aiogram.fsm.context import FSMContext
+
+# from utils.register import register_handlers
+from utils.phrases import get_translation
+from handlers.feedback import FeedbackState, get_cancel_kb
+
 menu_router = Router()
 
-def get_main_menu_kb() -> InlineKeyboardMarkup:
+def get_main_menu_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
-        [InlineKeyboardButton(text="⚙️ Настройки", callback_data="settings")],
+        [InlineKeyboardButton(text=get_translation("search_settings_button", user_lang), callback_data="settings")],
         [InlineKeyboardButton(text="🔗 Поделиться", callback_data="share")],
         [InlineKeyboardButton(text="🛒 Купить", callback_data="buy")],
         
@@ -19,13 +26,20 @@ def get_main_menu_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 @menu_router.message(Command(commands=["start", "help"]))
-async def cmd_start(message: types.Message):
+async def cmd_start(message: types.Message, state: FSMContext):
     user_lang = message.from_user.language_code
-    await message.answer(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb())
+    text = message.text
+    args = text.split(" ")[-1] if text.startswith("/start") else None
+    if args.startswith("feedback"):
+        # Извлекаем ID товара из аргумента
+        await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML", reply_markup=get_cancel_kb(user_lang))
+        await state.set_state(FeedbackState.waiting_for_feedback)
+        return
+    await message.answer(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb(user_lang))
 
 @menu_router.callback_query(F.data == "menu")  
 async def menu_callback(callback: CallbackQuery):
     user_id = callback.message.chat.id
     user_data = get_user(user_id).json()
     user_lang = user_data["lang"]
-    await callback.message.edit_text(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb())
+    await callback.message.edit_text(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb(user_lang))

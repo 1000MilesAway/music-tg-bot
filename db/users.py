@@ -7,12 +7,13 @@ logging.basicConfig(level=logging.INFO)
 
 logger = logging.getLogger(__name__)
 
-def add_user(id, username, real_name, lang):
+def add_user(id, username, real_name, lang, referrer_id):
     # Создаем таблицу Users
     data = {
         "tg_id": id,
         "username": username,
-        "lang": lang
+        "lang": lang,
+        "ref_id": referrer_id
     }
     response = requests.post(f"{API_URL}/tg/users", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
     response.raise_for_status()

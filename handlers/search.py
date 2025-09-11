@@ -229,11 +229,13 @@ if True:
     from pathlib import Path
     
     async def recognize(filename):
-        shazam = Shazam()
-        # out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
-        out = await shazam.recognize(filename)  # rust version, use this!
-        return out
-
+        try:
+            shazam = Shazam()
+            # out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
+            out = await shazam.recognize(filename)  # rust version, use this!
+            return out
+        except Exception as e:
+            logger.error(str(e))
     
     @chat_router.message(F.voice)
     async def search_voice(message: Message):

@@ -1,5 +1,5 @@
-aiogram==3.21.0
-python-dotenv
-requests
-websockets
+aiogram==3.14.0
+python-dotenv==1.0.1
+requests==2.31.0
+websockets==11.0.3
 yookassa

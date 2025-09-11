@@ -9,6 +9,7 @@ from aiogram.methods import send_message
 from aiogram.utils.deep_linking import create_deep_link, decode_payload
 from aiogram.filters import Command
 from aiogram.filters import CommandStart, CommandObject
+from aiogram.exceptions import TelegramBadRequest
 
 from utils.phrases import get_translation
 from utils.settings import API_URL, ACCESS_TOKEN, BOT_USERNAME
@@ -69,7 +70,10 @@ async def search_tracks(message: Message):
 
     try:
         urls, text, image = api_search(message_text, user_id, "track")
-        await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+        if text:
+            await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+        else:
+            await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
         if http_err.response.status_code == 402:
             await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
@@ -85,6 +89,8 @@ async def search_tracks(message: Message):
         await send_message.SendMessage(chat_id=***REMOVED***, text=error_msg)
     except ModuleNotFoundError:
         await message.reply(text=get_translation("not_found_url", user_lang))
+    except TelegramBadRequest:
+        await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
 
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*album.*|.*playlist.*'))#F.regexp(r'.*album.*'))
@@ -95,7 +101,10 @@ async def search_albums(message: Message):
 
     try:
         urls, text, image = api_search(message_text, user_id, "album")
-        await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+        if text:
+                await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+        else:
+            await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
         if http_err.response.status_code == 402:
             await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
@@ -108,7 +117,12 @@ async def search_albums(message: Message):
             except ValueError:
                 error_msg = http_err.response.text[:400]  # ограничиваем длину
         await message.reply(text=error_msg)
-
+    except ModuleNotFoundError:
+        await message.reply(text=get_translation("not_found_url", user_lang))
+    except TelegramBadRequest:
+        await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
+        
+        
 @chat_router.message(F.text)#F.regexp(r'.*album.*'))
 async def search_custom(message: Message):
     user_id = message.from_user.id
@@ -163,7 +177,7 @@ def api_search(link, id, media_type="track"):
             text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
     except Exception as e:
         logger.error(str(e))
-        text = "No name"
+        text = None
 
     image = result["media_data"]["image"]
     for _, data in result["services_data"].items():
@@ -210,11 +224,12 @@ def api_search_custom(link, id):
 
 from utils.settings import IS_PROD
 if not IS_PROD:
-    import asyncio
     from shazamio import Shazam
     import tempfile
     from pathlib import Path
-
+    import warnings
+    warnings.filterwarnings("ignore", category=DeprecationWarning) 
+    
     async def recognize(filename):
         shazam = Shazam()
         out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
@@ -234,22 +249,22 @@ if not IS_PROD:
             with tempfile.NamedTemporaryFile(delete=False, suffix='.ogg') as temp_file:
                 temp_path = Path(temp_file.name)
                 await message.bot.download_file(file_info.file_path, temp_path)
-                
-                print(f"Временный файл создан: {temp_path}")
                 result = await recognize(temp_path)
-                
-                # Здесь можно обработать файл (конвертировать, распознать речь и т.д.)
-                # ...
                 
             # Удаляем временный файл после обработки
             temp_path.unlink()
             
             if result.get("track", None):
-                message_text = result["track"]["url"]
-                message_text = "/".join(message_text.split("/")[:-1])
-                message_text = message_text.replace("www.", "")
+                res_url = result["track"]["share"]["href"]
+                headers = {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                    # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
+                    'Accept': 'application/json'
+                }
+                resp = requests.get(res_url, headers=headers, allow_redirects=True)
+                shazam_url = resp.url
                 try:
-                    urls, text, image = api_search(message_text, user_id, "album")
+                    urls, text, image = api_search(shazam_url, user_id, "album")
                     await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
                 except requests.exceptions.HTTPError as http_err:
                     if http_err.response.status_code == 402:
@@ -264,7 +279,6 @@ if not IS_PROD:
                             error_msg = http_err.response.text[:400]  # ограничиваем длину
                     await message.reply(text=error_msg)
                 
-                await message.answer(text)
             else:
                 await message.answer("Не распознано")
             

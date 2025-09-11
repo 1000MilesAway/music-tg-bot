@@ -25,10 +25,10 @@ class UserCheckMiddleware(BaseMiddleware):
                 text = message.text
                 if text:
                     args = text.split(" ")[-1] if text.startswith("/start") else None
-                if args and args.startswith('ref_'):
-                    referrer_id = int(args[4:]) 
-                else:
-                    referrer_id = None
+                    if args and args.startswith('ref_'):
+                        referrer_id = int(args[4:]) 
+                    else:
+                        referrer_id = None
                     
                 resp = get_user(message.from_user.id)
                 # resp = get_user(1337)

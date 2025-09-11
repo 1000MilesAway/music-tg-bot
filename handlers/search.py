@@ -223,7 +223,7 @@ def api_search_custom(link, id):
 
 
 from utils.settings import IS_PROD
-if not IS_PROD:
+if 1:
     from shazamio import Shazam
     import tempfile
     from pathlib import Path

@@ -230,8 +230,8 @@ if True:
     
     async def recognize(filename):
         shazam = Shazam()
-        out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
-        #   out = await shazam.recognize('sold_world.ogg')  # rust version, use this!
+        # out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
+        out = await shazam.recognize(filename)  # rust version, use this!
         return out
 
     

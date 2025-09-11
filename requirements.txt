@@ -1,6 +1,6 @@
-aiogram
+aiogram==3.21.0
 python-dotenv
 requests
 websockets
 yookassa
-shazamio
+shazamio==0.8.1

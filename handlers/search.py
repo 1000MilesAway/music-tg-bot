@@ -231,8 +231,8 @@ if True:
     async def recognize(filename):
         try:
             shazam = Shazam()
-            # out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
-            out = await shazam.recognize(filename)  # rust version, use this!
+            out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
+            # out = await shazam.recognize(filename)  # rust version, use this!
             return out
         except Exception as e:
             logger.error(str(e))

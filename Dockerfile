@@ -10,6 +10,7 @@ RUN apt-get update && \
 # Копирование зависимостей
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install shazamio
 
 # Копирование приложения
 COPY . .

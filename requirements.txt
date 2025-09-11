@@ -3,4 +3,4 @@ python-dotenv
 requests
 websockets
 yookassa
-shazamio==0.8.1
+shazamio

@@ -172,6 +172,8 @@ def api_search(link, id, media_type="track"):
             text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
         elif media_type == "album":
             text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
+        elif media_type == "audio":
+            text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
     except Exception as e:
         logger.error(str(e))
         text = None

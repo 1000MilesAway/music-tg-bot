@@ -2,13 +2,10 @@ import logging
 import requests
 
 from aiogram import F, Router
-from aiogram.types import Message, CallbackQuery
+from aiogram.types import Message
 from aiogram.utils.keyboard import InlineKeyboardMarkup
 from aiogram.types import InlineKeyboardButton
 from aiogram.methods import send_message
-from aiogram.utils.deep_linking import create_deep_link, decode_payload
-from aiogram.filters import Command
-from aiogram.filters import CommandStart, CommandObject
 from aiogram.exceptions import TelegramBadRequest
 
 from utils.phrases import get_translation
@@ -222,67 +219,65 @@ def api_search_custom(link, id):
     return urls, text, image
 
 
-from utils.settings import IS_PROD
-if True:
-    from shazamio import Shazam
-    import tempfile
-    from pathlib import Path
+from shazamio import Shazam
+import tempfile
+from pathlib import Path
     
-    async def recognize(filename):
-        try:
-            shazam = Shazam()
-            out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
-            # out = await shazam.recognize(filename)  # rust version, use this!
-            return out
-        except Exception as e:
-            logger.error(str(e))
+async def recognize(filename):
+    try:
+        shazam = Shazam()
+        out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
+        # out = await shazam.recognize(filename)  # rust version, use this!
+        return out
+    except Exception as e:
+        logger.error(str(e))
     
-    @chat_router.message(F.voice)
-    async def search_voice(message: Message):
-        try:
-            user_id = message.from_user.id
-            user_lang = message.from_user.language_code
-            file_id = message.voice.file_id
-            file_info = await message.bot.get_file(file_id)
+@chat_router.message(F.voice)
+async def search_voice(message: Message):
+    try:
+        user_id = message.from_user.id
+        user_lang = message.from_user.language_code
+        file_id = message.voice.file_id
+        file_info = await message.bot.get_file(file_id)
             
-            # Создаем временный файл
-            with tempfile.NamedTemporaryFile(delete=False, suffix='.ogg') as temp_file:
-                temp_path = Path(temp_file.name)
-                await message.bot.download_file(file_info.file_path, temp_path)
-                result = await recognize(temp_path)
+        # Создаем временный файл
+        with tempfile.NamedTemporaryFile(delete=False, suffix='.ogg') as temp_file:
+            temp_path = Path(temp_file.name)
+            await message.bot.download_file(file_info.file_path, temp_path)
+            result = await recognize(temp_path)
                 
-            # Удаляем временный файл после обработки
-            temp_path.unlink()
+        # Удаляем временный файл после обработки
+        temp_path.unlink()
             
-            if result.get("track", None):
-                res_url = result["track"]["share"]["href"]
-                headers = {
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                    # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
-                    'Accept': 'application/json'
-                }
-                resp = requests.get(res_url, headers=headers, allow_redirects=True)
-                shazam_url = resp.url
-                try:
-                    urls, text, image = api_search(shazam_url, user_id, "album")
-                    await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
-                except requests.exceptions.HTTPError as http_err:
-                    if http_err.response.status_code == 402:
-                        await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
-                        return
-                    error_msg = f"Ошибка API: {http_err.response.status_code}"
-                    if http_err.response.text:
-                        try:
-                            error_data = http_err.response.json()
-                            error_msg = error_data.get("detail", error_msg)
-                        except ValueError:
-                            error_msg = http_err.response.text[:400]  # ограничиваем длину
-                    await message.reply(text=error_msg)
-                
-            else:
-                await message.answer("Не распознано")
+        if result.get("track", None):
+            res_url = result["track"]["share"]["href"]
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
+                'Accept': 'application/json'
+            }
+            resp = requests.get(res_url, headers=headers, allow_redirects=True)
+            shazam_url = resp.url
+            try:
+                urls, text, image = api_search(shazam_url, user_id, "audio")
+                await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+            except requests.exceptions.HTTPError as http_err:
+                if http_err.response.status_code == 402:
+                    await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))
+                    return
+                error_msg = f"Ошибка API: {http_err.response.status_code}"
+                if http_err.response.text:
+                    try:
+                        error_data = http_err.response.json()
+                        error_msg = error_data.get("detail", error_msg)
+                    except ValueError:
+                        error_msg = http_err.response.text[:400]  # ограничиваем длину
+                await message.reply(text=error_msg)
             
-        except Exception as e:
-            print(f"Ошибка: {e}")
-            await message.answer("Ошибка обработки голосового сообщения")
+        else:
+            await message.answer("Не распознано")
+            
+    except Exception as e:
+        print(f"Ошибка: {e}")
+        await message.answer("Ошибка обработки голосового сообщения")
 

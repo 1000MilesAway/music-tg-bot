@@ -12,9 +12,10 @@ from yookassa import Configuration, Payment
 from utils.phrases import get_translation
 from utils.payment import create_payment
 from db.users import get_user, get_user_sub, get_plans
+from utils.settings import YOOKASSA_ID, YOOKASSA_TOKEN
 
-Configuration.account_id = 1123694
-Configuration.secret_key = "***REMOVED***"
+Configuration.account_id = YOOKASSA_ID
+Configuration.secret_key = YOOKASSA_TOKEN
 
 logger = logging.getLogger(__name__)
 invoice_router = Router()

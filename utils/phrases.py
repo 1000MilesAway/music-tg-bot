@@ -4,11 +4,11 @@ translations = {
 '''<b>Hi! I can translate music links for you.</b>
 Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube — and I’ll reply with matching links to the other platforms.''',
         "menu_prompt": "Welcome! Click the button:",
-        "invoice_prompt": "The first 50 links are processed by Linkulus for free, to continue using the service, pay for one of the subscription options:",
+        "invoice_prompt": "The first 50 links are processed by Linkulus for free. After that, a limit of 5 links per month applies. If you’d like to use the service without limits, choose one of the subscription plans.",
         "settings_prompt": "Select the services where I will search for",
         "proceed_payment_prompt": "Follow the link to pay",
         "success_payment_prompt": "Success paymnet",
-        "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment. And you can also refer a friend and get n search requests.(To be implemented)",
+        "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment.",
         
 
         "back_button": "Back ⏪",
@@ -52,11 +52,11 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
 
 В настройках вы можете выбрать сервисы, на которых я буду искать музыку.''',
         # "menu_prompt": "Добро пожаловать! Выберите действие:",
-        "invoice_prompt": "Первые 50 ссылок Linkulus обрабатывает бесплатно, если вы хотите пользоваться сервисом без ограничений, оплатите один из вариантов подписки:",
+        "invoice_prompt": "Первые 50 ссылок Linkulus обрабатывает бесплатно, затем включается ограничение на 5 ссылок в месяц. Если хотите пользоваться сервисом без ограничений, оплатите один из вариантов подписки:",
         "settings_prompt": "Выберите сервисы в которых я буду искать",
         "proceed_payment_prompt": "Пройдите по ссылке чтобы оплатить",
         "success_payment_prompt": "Оплачено успешно",
-        "quota_exceed_prompt": "Друг, ты использовал свои бесплатные 30 переводов. С этого момента я буду работать за оплату. А еще ты можешь привести друга и получить n запросов на поиск.(To be implemented)",
+        "quota_exceed_prompt": "Вы использовали свои бесплатные 50 переводов. С этого момента я буду работать за оплату.",
 
         "back_button": "Назад ⏪",
         "cancel_button": "Отмена ❌",

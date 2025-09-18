@@ -42,8 +42,9 @@ async def cmd_start(message: types.Message, state: FSMContext):
         state_data = await state.get_data()
         urls = state_data.get("urls")
         img = state_data.get("img")
-        resp = await create_share_link(user_id, urls, img)
-        await message.answer(text=f"Vot ssblLka: {resp}")
+        share_url = await create_share_link(user_id, urls, img)
+        text = get_translation("share_prompt", user_lang).format(share_url)
+        await message.answer(text)
         return
         
     await message.answer(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb(user_lang))

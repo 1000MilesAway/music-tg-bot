@@ -10,7 +10,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "success_payment_prompt": "Success paymnet",
         "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment.",
         
-        "share_prompt": "Your discovery has been published. Here is the link:\n{}",
+        "share_prompt": "Your discovery has been published. Here is the <a href='{}'>link</a>",
 
         "back_button": "Back ⏪",
         "cancel_button": "Cancel ❌",
@@ -61,7 +61,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "success_payment_prompt": "Оплачено успешно",
         "quota_exceed_prompt": "Вы использовали свои бесплатные 50 переводов. С этого момента я буду работать за оплату.",
         
-        "share_prompt": "Ваша находка опубликована. Вот ссылка:\n{}",
+        "share_prompt": "Ваша находка опубликована. Вот <a href='{}'>ссылка</a>",
 
         "back_button": "Назад ⏪",
         "cancel_button": "Отмена ❌",

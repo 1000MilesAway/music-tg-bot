@@ -1,5 +1,7 @@
 import logging
 import requests
+import tempfile
+from pathlib import Path
 
 from aiogram import F, Router
 from aiogram.types import Message
@@ -10,6 +12,7 @@ from aiogram.exceptions import TelegramBadRequest
 
 from utils.phrases import get_translation
 from utils.settings import API_URL, ACCESS_TOKEN, BOT_USERNAME
+from utils.search_api import api_search, api_search_custom, recognize_audio
 
 logger = logging.getLogger(__name__)
 chat_router = Router()
@@ -150,89 +153,6 @@ async def search_custom(message: Message):
         await message.reply(text=error_msg)
 
 
-# @chat_router.callback_query(F.data.regexp(r"^search_(.+)_button$"))
-# # @chat_router.callback_query(F.data == 'search_yandex_button')
-# async def track_click(callback: CallbackQuery):
-#     try:
-#         srv = callback.data.split("_")[1]
-#         logger.info(f"{srv}: Click!")
-        
-#     except Exception as ex:
-#         logger.error(ex)
-
-def api_search(link, id, media_type="track"):
-    """Отправляет ссылку в ваш API"""
-    response = requests.post(f"{API_URL}/search/{media_type}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
-    response.raise_for_status()
-    result = response.json()
-    if not result:
-        raise ModuleNotFoundError
-    try:
-        if media_type == "track":
-            text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
-        elif media_type == "album":
-            text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
-        elif media_type == "audio":
-            text = f"{result['media_data']['title']}\n{result['media_data']['artists'][0]}"
-    except Exception as e:
-        logger.error(str(e))
-        text = None
-
-    image = result["media_data"]["image"]
-    for _, data in result["services_data"].items():
-        if data is not None:
-            if data["image"]:
-                image = data["image"]
-                break
-
-    urls = {}
-    for srv, data in result["services_data"].items():
-        if data:
-            urls[srv] = data["url"]
-        else:
-            urls[srv] = None
-
-    if result["media_data"].get("srv") is not None:
-        urls[result['media_data']['srv']] = link
-    return urls, text, image
-    
-
-def api_search_custom(link, id):
-    """Отправляет ссылку в ваш API"""
-    response = requests.post(f"{API_URL}/search/custom", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
-    response.raise_for_status()
-    result = response.json()
-
-    text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
-    image = result["media_data"]["image"]
-    for _, data in result["services_data"].items():
-        if data is not None:
-            if data["image"]:
-                image = data["image"]
-                break
-
-    urls = {}
-    for srv, data in result["services_data"].items():
-        if data:
-            urls[srv] = data["url"]
-        else:
-            urls[srv] = None
-    # urls[result['media_data']['srv']] = link
-    return urls, text, image
-
-
-from shazamio import Shazam
-import tempfile
-from pathlib import Path
-    
-async def recognize(filename):
-    try:
-        shazam = Shazam()
-        out = await shazam.recognize_song(filename) # slow and deprecated, don't use this!
-        # out = await shazam.recognize(filename)  # rust version, use this!
-        return out
-    except Exception as e:
-        logger.error(str(e))
     
 @chat_router.message(F.voice)
 async def search_voice(message: Message):
@@ -246,7 +166,7 @@ async def search_voice(message: Message):
         with tempfile.NamedTemporaryFile(delete=False, suffix='.ogg') as temp_file:
             temp_path = Path(temp_file.name)
             await message.bot.download_file(file_info.file_path, temp_path)
-            result = await recognize(temp_path)
+            result = await recognize_audio(temp_path)
                 
         # Удаляем временный файл после обработки
         temp_path.unlink()

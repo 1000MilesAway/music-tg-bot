@@ -80,7 +80,7 @@ class ShareState(StatesGroup):
 #     except Exception as ex:
 #         logger.error(ex)
 
-@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*'))
+@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*|.*soundcloud.*'))
 async def search_tracks(message: Message, state: FSMContext):
     user_id = message.from_user.id
     user_lang = message.from_user.language_code

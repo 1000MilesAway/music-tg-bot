@@ -13,6 +13,7 @@ from aiogram.fsm.context import FSMContext
 # from utils.register import register_handlers
 from utils.phrases import get_translation
 from handlers.feedback import FeedbackState, get_cancel_kb
+from utils.search_api import create_share_link
 
 menu_router = Router()
 
@@ -28,6 +29,7 @@ def get_main_menu_kb(user_lang) -> InlineKeyboardMarkup:
 @menu_router.message(Command(commands=["start", "help"]))
 async def cmd_start(message: types.Message, state: FSMContext):
     user_lang = message.from_user.language_code
+    user_id = message.from_user.id
     text = message.text
     args = text.split(" ")[-1] if text.startswith("/start") else None
     if args.startswith("feedback"):
@@ -35,6 +37,15 @@ async def cmd_start(message: types.Message, state: FSMContext):
         await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML", reply_markup=get_cancel_kb(user_lang))
         await state.set_state(FeedbackState.waiting_for_feedback)
         return
+    
+    if args.startswith("share"):
+        state_data = await state.get_data()
+        urls = state_data.get("urls")
+        img = state_data.get("img")
+        resp = await create_share_link(user_id, urls, img)
+        await message.answer(text=f"Vot ssblLka: {resp}")
+        return
+        
     await message.answer(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb(user_lang))
 
 @menu_router.callback_query(F.data == "menu")  

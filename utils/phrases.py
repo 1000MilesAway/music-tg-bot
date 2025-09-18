@@ -10,6 +10,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "success_payment_prompt": "Success paymnet",
         "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment.",
         
+        "share_prompt": "Your discovery has been published. Here is the link:\n{}",
 
         "back_button": "Back ⏪",
         "cancel_button": "Cancel ❌",
@@ -38,6 +39,8 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "vip": "VIP",
         "already_vip": "You already have a subscription",
 
+        "share_button": "🎶🌍 Share",
+        
         "feedback_button": "📝 Leave feedback",
         "feedback_prompt": "📝 Please write your feedback or suggestion. We appreciate your opinion!",
         "feedback_thanks": "✅ Thank you for your feedback! We will definitely review it.",
@@ -57,6 +60,8 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "proceed_payment_prompt": "Пройдите по ссылке чтобы оплатить",
         "success_payment_prompt": "Оплачено успешно",
         "quota_exceed_prompt": "Вы использовали свои бесплатные 50 переводов. С этого момента я буду работать за оплату.",
+        
+        "share_prompt": "Ваша находка опубликована. Вот ссылка:\n{}",
 
         "back_button": "Назад ⏪",
         "cancel_button": "Отмена ❌",
@@ -86,6 +91,8 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "free": "Бесплатная",
         "vip": "VIP",
         "already_vip": "У вас уже имеется подписка",
+        
+        "share_button": "🎶🌍 Поделиться",
 
         "feedback_button": "📝 Оставить отзыв",
         "feedback_prompt": "📝 Пожалуйста, напишите ваш отзыв или предложение. Мы ценим ваше мнение!",
@@ -101,3 +108,5 @@ def get_translation(key, language_code):
     # lang = language_code if language_code in translations else "en"
     lang = "ru"
     return translations[lang].get(key, key)
+
+

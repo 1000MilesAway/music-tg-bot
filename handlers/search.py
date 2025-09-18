@@ -7,6 +7,9 @@ from aiogram import F, Router
 from aiogram.types import Message
 from aiogram.utils.keyboard import InlineKeyboardMarkup
 from aiogram.types import InlineKeyboardButton
+from aiogram.filters import Command, StateFilter
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
 from aiogram.methods import send_message
 from aiogram.exceptions import TelegramBadRequest
 
@@ -46,7 +49,11 @@ def get_kb(user_lang, urls):
         buttons.append([InlineKeyboardButton(url=url, text=text)]) #callback_data=f"{name}_button")
     
     url = f"https://t.me/{BOT_USERNAME}?start=feedback"
-    buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), url=url)]) #callback_data="feedback"
+    buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), url=url)]) 
+    
+    url = f"https://t.me/{BOT_USERNAME}?start=share"
+    buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), url=url)])
+    
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)
     
@@ -61,15 +68,27 @@ def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
+class ShareState(StatesGroup):
+    waiting_for_feedback = State()
+
+# @chat_router.message(Command(commands=["share"]))
+# async def leave_feedback_cmd(message: Message, state: FSMContext):
+#     try:
+#         user_lang = message.from_user.language_code
+#         await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML")
+#         await state.set_state(ShareState.waiting_for_feedback)
+#     except Exception as ex:
+#         logger.error(ex)
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*'))
-async def search_tracks(message: Message):
+async def search_tracks(message: Message, state: FSMContext):
     user_id = message.from_user.id
     user_lang = message.from_user.language_code
     message_text = message.text
 
     try:
         urls, text, image = api_search(message_text, user_id, "track")
+        await state.update_data(urls=urls, img=image)
         if text:
             await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
         else:
@@ -175,7 +194,6 @@ async def search_voice(message: Message):
             res_url = result["track"]["share"]["href"]
             headers = {
                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                # 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
                 'Accept': 'application/json'
             }
             resp = requests.get(res_url, headers=headers, allow_redirects=True)
@@ -197,8 +215,7 @@ async def search_voice(message: Message):
                 await message.reply(text=error_msg)
             
         else:
-            await message.answer("Не распознано")
-            
+            await message.answer("Не распознано")  
     except Exception as e:
         print(f"Ошибка: {e}")
         await message.answer("Ошибка обработки голосового сообщения")

@@ -76,3 +76,11 @@ async def recognize_audio(filename):
         return out
     except Exception as e:
         logger.error(str(e))
+        
+        
+async def create_share_link(user_id, data, img):
+    response = requests.post(f"{API_URL}/share/create", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'urls': data, "img":img, 'tg_id': user_id})
+    response.raise_for_status()
+    result = response.json()
+
+    return result

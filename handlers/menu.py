@@ -29,8 +29,11 @@ def get_main_menu_kb(user_lang) -> InlineKeyboardMarkup:
 
 @menu_router.message(Command(commands=["start", "help"]))
 async def cmd_start(message: types.Message, state: FSMContext):
-    user_lang = message.from_user.language_code
     user_id = message.from_user.id
+    user_data = get_user(user_id).json()
+    user_lang = user_data["lang"]
+    # user_lang = message.from_user.language_code
+    
     text = message.text
     args = text.split(" ")[-1] if text.startswith("/start") else None
     if args.startswith("feedback"):

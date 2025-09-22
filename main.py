@@ -15,6 +15,7 @@ from handlers.admin import admin_router
 from handlers.feedback import feedback_router
 from handlers.referal import referal_router
 # from handlers.hello import hello_router
+from handlers.language import language_router
 
 from utils.settings import TG_TOKEN, ADMIN_ID
 from utils.register import UserCheckMiddleware
@@ -34,6 +35,7 @@ dp.include_router(invoice_router)
 dp.include_router(chat_router)
 dp.include_router(admin_router)
 dp.include_router(referal_router)
+dp.include_router(language_router)
 
 
 async def main():

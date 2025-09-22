@@ -28,7 +28,7 @@ def get_invoice_kb(plans, user_lang):
     # builder = InlineKeyboardBuilder()  
     buttons = []
     for plan in plans:
-        if 1:# user_lang == "ru": Вернуть обратно
+        if user_lang == "ru": 
             if plan["amount"] == 1:
                 text = "месяц"
             elif plan["amount"] in [2,3,4]:

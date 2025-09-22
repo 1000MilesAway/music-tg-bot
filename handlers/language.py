@@ -1,0 +1,79 @@
+import logging
+
+from aiogram import F, Router
+from aiogram.fsm.context import FSMContext
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, CallbackQuery
+from aiogram.fsm.state import StatesGroup
+
+from utils.phrases import get_translation
+from db.users import get_user, update_user_lang
+
+logger = logging.getLogger(__name__)
+language_router = Router()
+
+class Settings(StatesGroup):
+    pass
+
+
+def get_language_kb(current_lang: str) -> InlineKeyboardMarkup:
+    buttons = []
+
+    langs = {"ru": "🇷🇺 Русский", "en": "🇺🇸 English"}
+    for code, title in langs.items():
+        if code == current_lang:
+            text = f"{title}"
+        else:
+            text = f"{title}"
+        buttons.append(
+            [InlineKeyboardButton(text=text, callback_data=f"set_lang_{code}")]
+        )
+
+    buttons.append(
+        [InlineKeyboardButton(text=get_translation("back_button", current_lang), callback_data="menu")]
+    )
+
+    return InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+@language_router.callback_query(F.data == "language")
+async def language_menu(callback: CallbackQuery, state: FSMContext):
+    try:
+        message = callback.message
+        user_data = get_user(message.chat.id).json()
+        user_lang = user_data["lang"]
+
+        await state.update_data(user_lang=user_lang)
+
+        await message.edit_text(
+            text=get_translation("choose_language_prompt", user_lang),
+            reply_markup=get_language_kb(user_lang)
+        )
+
+    except Exception as ex:
+        logger.error(ex)
+
+
+@language_router.callback_query(F.data.regexp(r"^set_lang_(ru|en)$"))
+async def set_language(callback: CallbackQuery, state: FSMContext):
+    try:
+        new_lang = callback.data.split("_")[2]
+
+        message = callback.message
+        user_data = get_user(message.chat.id).json()
+
+        # обновляем язык в БД
+        update_user_lang(callback.from_user.id, new_lang)
+
+        await state.update_data(user_lang=new_lang)
+
+
+
+        await callback.answer(get_translation("language_changed", new_lang))
+        
+        await message.edit_text(
+            text=get_translation("choose_language_prompt", new_lang),
+            reply_markup=get_language_kb(new_lang)
+        )
+
+    except Exception as ex:
+        logger.error(ex)

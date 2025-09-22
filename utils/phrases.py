@@ -1,9 +1,9 @@
 translations = {
     "en": {
-        "hello_prompt": 
+        "menu_prompt": 
 '''<b>Hi! I can translate music links for you.</b>
 Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube — and I’ll reply with matching links to the other platforms.''',
-        "menu_prompt": "Welcome! Click the button:",
+        # "menu_prompt": "Welcome! Click the button:",
         "invoice_prompt": "The first 50 links are processed by Linkulus for free. After that, a limit of 5 links per month applies. If you’d like to use the service without limits, choose one of the subscription plans.",
         "settings_prompt": "Select the services where I will search for",
         "proceed_payment_prompt": "Follow the link to pay",
@@ -11,7 +11,11 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment.",
         
         "share_prompt": "Your discovery has been published. Here is the <a href='{}'>link</a>",
+        "ref_prompt": "Your ref <a href='{}'>link</a>",
 
+        "choose_language_prompt": "Choose your language",
+        "language_changed": "Language changed",
+            
         "back_button": "Back ⏪",
         "cancel_button": "Cancel ❌",
         "payment_button": "Pay",
@@ -30,6 +34,9 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "tiktok_button": "TikTok",
 
         "search_settings_button": "⚙️ Search settings",
+        "ref_button": "🔗 Invite",
+        "buy_button": "🛒 Buy",
+        "language_button": "🌎 Language",
         "not_found": ": not found",
         "not_found_url": "Not found",
         "invalid_link": "Invalid link format",
@@ -39,7 +46,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "vip": "VIP",
         "already_vip": "You already have a subscription",
 
-        "share_button": "🔊 Multilink",
+        "share_button": "🔊 Share anywhere",
         
         "feedback_button": "✏️ Leave feedback",
         "feedback_prompt": "✏️ Please write your feedback or suggestion. We appreciate your opinion!",
@@ -62,6 +69,10 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "quota_exceed_prompt": "Вы использовали свои бесплатные 50 переводов. С этого момента я буду работать за оплату.",
         
         "share_prompt": "Ваша находка опубликована. Вот <a href='{}'>ссылка</a>",
+        
+        "ref_prompt": "Ваша реферальная <a href='{}'>ссылка</a>",
+        "choose_language_prompt": "Выберите свой язык",
+        "language_changed": "Язык выбран",
 
         "back_button": "Назад ⏪",
         "cancel_button": "Отмена ❌",
@@ -81,6 +92,9 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "tiktok_button": "TikTok",
 
         "search_settings_button": "⚙️ Настройки поиска",
+        "ref_button": "🔗 Поделиться",
+        "buy_button": "🛒 Купить",
+        "language_button": "🌎 Язык",
         "not_found": ": не найдено",
         "not_found_url": "Не найдено",
         "invalid_link": "Некоректный формат ссылки",
@@ -105,8 +119,8 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
 
 def get_translation(key, language_code):
     # Default to English if language is not supported
-    # lang = language_code if language_code in translations else "en"
-    lang = "ru"
+    lang = language_code if language_code in translations else "en"
+    # lang = "en"
     return translations[lang].get(key, key)
 
 

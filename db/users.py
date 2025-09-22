@@ -54,3 +54,11 @@ def add_srvc(id, setting):
 def delete_srvc(id, setting):
     response = requests.delete(f"{API_URL}/tg/users/services/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=setting)
     return response
+
+
+def update_user_lang(id, lang):
+    data = {
+        "lang": lang,
+    }
+    response = requests.post(f"{API_URL}/tg/users/lang/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
+    response.raise_for_status()

@@ -50,6 +50,8 @@ def api_search_custom(link, id):
     response = requests.post(f"{API_URL}/search/custom", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json={'url': link, 'tg_id': id})
     response.raise_for_status()
     result = response.json()
+    
+    multilink = result["multilink"]
 
     text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
     image = result["media_data"]["image"]
@@ -66,7 +68,7 @@ def api_search_custom(link, id):
         else:
             urls[srv] = None
     # urls[result['media_data']['srv']] = link
-    return urls, text, image
+    return urls, text, image, multilink
 
 
     

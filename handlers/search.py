@@ -13,6 +13,8 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.methods import send_message
 from aiogram.exceptions import TelegramBadRequest
 
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
+
 from utils.phrases import get_translation
 from utils.settings import API_URL, ACCESS_TOKEN, BOT_USERNAME
 from utils.search_api import api_search, api_search_custom, recognize_audio
@@ -37,8 +39,14 @@ domains = {
 
 }
 
+page = """
+Google <a href='google.com'>ссылка</a>
+Yandex <a href='yandex.ru'>ссылка</a>
 
-def get_kb(user_lang, urls):
+"""
+
+
+def get_kb(user_lang, urls, multilink):
     buttons = []
     for name, url in urls.items():
         text = get_translation(f"{name}_button", user_lang)
@@ -51,14 +59,43 @@ def get_kb(user_lang, urls):
     url = f"https://t.me/{BOT_USERNAME}?start=feedback"
     buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), url=url)]) 
     
-    url = f"https://t.me/{BOT_USERNAME}?start=share"
-    buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), url=url)])
+    # url = f"https://t.me/{BOT_USERNAME}?start=share"
+    buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), url=multilink)])
+    
+    # url = f"tg://{BOT_USERNAME}?start=share"
+    # data = {
+    #     "query": "Google <a href=google.com>ссылка</a>"
+    # }
+    # buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), switch_inline_query="share")])
     
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)
     
     return kb
 
+
+# def get_callback_kb(user_lang):
+#     buttons = []
+    
+#     url = f"https://t.me/{BOT_USERNAME}?start=feedback"
+#     buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), callback_data="sos")]) 
+    
+#     url = f"https://t.me/{BOT_USERNAME}?start=share"
+#     buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), callback_data="sas")])
+    
+#     kb = InlineKeyboardMarkup(
+#     inline_keyboard=buttons)
+    
+#     return kb
+
+# def get_reply_kb():
+#     kb = ReplyKeyboardMarkup(
+#         resize_keyboard=True,   # клавиатура подгоняется под экран
+#         one_time_keyboard=True  # спрячется после нажатия
+#     )
+#     kb.add(KeyboardButton("Поделиться"))
+#     kb.add(KeyboardButton("Оставить отзыв"))
+#     return kb
 
 def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
@@ -87,10 +124,11 @@ async def search_tracks(message: Message, state: FSMContext):
     message_text = message.text
 
     try:
-        urls, text, image = api_search(message_text, user_id, "track")
+        urls, text, image, multilink = api_search(message_text, user_id, "track")
         await state.update_data(urls=urls, img=image)
         if text:
-            await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+            await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls, multilink))
+            # await message.answer(text="aaa", reply_markup=get_callback_kb(user_lang))
         else:
             await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
@@ -108,7 +146,7 @@ async def search_tracks(message: Message, state: FSMContext):
         await send_message.SendMessage(chat_id=***REMOVED***, text=error_msg)
     except ModuleNotFoundError:
         await message.reply(text=get_translation("not_found_url", user_lang))
-    except TelegramBadRequest:
+    except TelegramBadRequest as e:
         await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
 
 
@@ -119,9 +157,9 @@ async def search_albums(message: Message):
     message_text = message.text
 
     try:
-        urls, text, image = api_search(message_text, user_id, "album")
+        urls, text, image, multilink = api_search(message_text, user_id, "album")
         if text:
-                await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+                await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls, multilink))
         else:
             await message.reply_photo(photo=image, reply_markup=get_kb(user_lang, urls))
     except requests.exceptions.HTTPError as http_err:
@@ -153,9 +191,9 @@ async def search_custom(message: Message):
         return
 
     try:
-        urls, text,  image = api_search_custom(message_text, user_id)
+        urls, text,  image, multilink = api_search_custom(message_text, user_id)
         if urls != {}:
-            await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+            await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls, multilink))
         else:
             await message.reply(text="Not found")
     except requests.exceptions.HTTPError as http_err:
@@ -199,8 +237,8 @@ async def search_voice(message: Message):
             resp = requests.get(res_url, headers=headers, allow_redirects=True)
             shazam_url = resp.url
             try:
-                urls, text, image = api_search(shazam_url, user_id, "audio")
-                await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls))
+                urls, text, image, multilink = api_search(shazam_url, user_id, "audio")
+                await message.reply_photo(photo=image, caption=text, reply_markup=get_kb(user_lang, urls, multilink))
             except requests.exceptions.HTTPError as http_err:
                 if http_err.response.status_code == 402:
                     await message.reply(text=get_translation("quota_exceed_prompt", user_lang), reply_markup=get_exceed_kb(user_lang))

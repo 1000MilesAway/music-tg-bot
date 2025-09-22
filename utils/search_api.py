@@ -40,7 +40,9 @@ def api_search(link, id, media_type="track"):
 
     if result["media_data"].get("srv") is not None:
         urls[result['media_data']['srv']] = link
-    return urls, text, image
+        
+    multilink = result["multilink"]
+    return urls, text, image, multilink
     
 
 def api_search_custom(link, id):

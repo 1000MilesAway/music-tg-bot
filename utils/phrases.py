@@ -11,10 +11,29 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "quota_exceed_prompt": "Bro, you have used your free 30 search requests. From now on I will work for payment.",
         
         "share_prompt": "Your discovery has been published. Here is the <a href='{}'>link</a>",
-        "ref_prompt": "Your ref <a href='{}'>link</a>",
+        "ref_prompt_pre": "⬇️ Forward this message to your friends",
+        "ref_prompt":
+"""
+This is Linkulus Bot.
 
+Share music effortlessly.
+
+From a single link, text, or voice note, it creates a multilink to all major streaming platforms.
+
+What it does:
+
+1. Converts any track/album link into a multilink.
+
+2. Recognizes music from a voice note and replies with a multilink.
+
+3. Creates a shareable page you can send outside Telegram.
+
+Enjoy!
+""",
         "choose_language_prompt": "Choose your language",
         "language_changed": "Language changed",
+        
+        "invite_button": "Join",
             
         "back_button": "Back ⏪",
         "cancel_button": "Cancel ❌",
@@ -69,10 +88,25 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         "quota_exceed_prompt": "Вы использовали свои бесплатные 50 переводов. С этого момента я буду работать за оплату.",
         
         "share_prompt": "Ваша находка опубликована. Вот <a href='{}'>ссылка</a>",
-        
-        "ref_prompt": "Ваша реферальная <a href='{}'>ссылка</a>",
+        "ref_prompt_pre": "⬇️ Перешли это сообщение своим друзьям",
+        "ref_prompt": 
+"""
+Это Linkulus Bot.
+Делитесь музыкой без лишних усилий.
+
+Из одной ссылки, текста или голосового сообщения он создаёт мультиссылку на все популярные стриминги.
+
+Что умеет:
+
+1. Превращает любую ссылку на трек или альбом в мультиссылку.
+
+2. Узнаёт музыку из голосового сообщения и отвечает мультиссылкой.
+
+3. Создаёт веб-страницу, которой можно делиться вне Telegram.
+""",
         "choose_language_prompt": "Выберите свой язык",
         "language_changed": "Язык выбран",
+        "invite_button": "Присоединиться",
 
         "back_button": "Назад ⏪",
         "cancel_button": "Отмена ❌",

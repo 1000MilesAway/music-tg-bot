@@ -12,6 +12,7 @@ Just send me a link from Spotify, Apple Music, Yandex Wave, Deezer, or YouTube �
         
         "share_prompt": "Your discovery has been published. Here is the <a href='{}'>link</a>",
         "ref_prompt_pre": "⬇️ Forward this message to your friends",
+        
         "ref_prompt":
 """
 This is Linkulus Bot.

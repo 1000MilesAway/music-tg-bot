@@ -1,4 +1,15 @@
-deploy:
+stages:
+  - deploy
+
+deploy-bot:
   stage: deploy
-  script: cd /home/vpn/deploy/linkulus-bot && git pull && cd /home/vpn/deploy && sudo docker compose build && sudo docker compose up -d bot && sudo docker compose logs bot
-  environment: production
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts
+  script:
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd /path/to/project && docker-compose pull bot && docker-compose up -d bot"
+  when: manual

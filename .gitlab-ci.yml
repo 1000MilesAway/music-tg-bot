@@ -17,5 +17,5 @@ deploy-bot:
     - ssh -i ~/.ssh/id_ed25519 $DEPLOY_USER@$DEPLOY_HOST "echo SSH OK"
   script:
     # Если выше прошло, деплоим контейнер
-    - ssh -i ~/.ssh/id_ed25519 $DEPLOY_USER@$DEPLOY_HOST "cd ~/deploy/linkulus-bot && git pull && cd ~/deploy && sudo docker compose build && sudo docker compose up -d bot"
+    - ssh -i ~/.ssh/id_ed25519 $DEPLOY_USER@$DEPLOY_HOST "cd ~/deploy/linkulus-bot && git pull && cd ~/deploy && docker compose build && docker compose up -d bot"
   when: manual

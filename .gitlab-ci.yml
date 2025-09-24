@@ -11,5 +11,5 @@ deploy-bot:
     - chmod 600 ~/.ssh/id_rsa
     - ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts
   script:
-    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd /path/to/project && docker-compose pull bot && docker-compose up -d bot"
+    - ssh $DEPLOY_USER@$DEPLOY_HOST "cd ~/deploy && docker-compose pull bot && docker-compose up -d bot"
   when: manual

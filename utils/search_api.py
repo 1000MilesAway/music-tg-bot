@@ -53,7 +53,7 @@ def api_search_custom(link, id):
     
     multilink = result["multilink"]
 
-    text = f"{result['media_data']['album']}\n{result['media_data']['artists'][0]}"
+    text = result["title"]
     image = result["media_data"]["image"]
     for _, data in result["services_data"].items():
         if data is not None:

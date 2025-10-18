@@ -43,8 +43,8 @@ def get_invoice_kb(plans, user_lang):
     buttons.append([InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")])
   
     kb = InlineKeyboardMarkup(inline_keyboard=buttons)
-    
     return kb
+
 def get_back_kb(user_lang):  
     buttons = []
 

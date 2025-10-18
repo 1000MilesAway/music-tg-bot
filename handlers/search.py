@@ -7,17 +7,16 @@ from aiogram import F, Router
 from aiogram.types import Message
 from aiogram.utils.keyboard import InlineKeyboardMarkup
 from aiogram.types import InlineKeyboardButton
-from aiogram.filters import Command, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.methods import send_message
 from aiogram.exceptions import TelegramBadRequest
 
-from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 
 from utils.phrases import get_translation
-from utils.settings import API_URL, ACCESS_TOKEN, BOT_USERNAME
+from utils.settings import BOT_USERNAME
 from utils.search_api import api_search, api_search_custom, recognize_audio
+from utils.state_manager import get_user_state_data
 
 logger = logging.getLogger(__name__)
 chat_router = Router()
@@ -59,43 +58,13 @@ def get_kb(user_lang, urls, multilink):
     url = f"https://t.me/{BOT_USERNAME}?start=feedback"
     buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), url=url)]) 
     
-    # url = f"https://t.me/{BOT_USERNAME}?start=share"
     buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), url=multilink)])
     
-    # url = f"tg://{BOT_USERNAME}?start=share"
-    # data = {
-    #     "query": "Google <a href=google.com>ссылка</a>"
-    # }
-    # buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), switch_inline_query="share")])
     
     kb = InlineKeyboardMarkup(
     inline_keyboard=buttons)
     
     return kb
-
-
-# def get_callback_kb(user_lang):
-#     buttons = []
-    
-#     url = f"https://t.me/{BOT_USERNAME}?start=feedback"
-#     buttons.append([InlineKeyboardButton(text=get_translation("feedback_button", user_lang), callback_data="sos")]) 
-    
-#     url = f"https://t.me/{BOT_USERNAME}?start=share"
-#     buttons.append([InlineKeyboardButton(text=get_translation("share_button", user_lang), callback_data="sas")])
-    
-#     kb = InlineKeyboardMarkup(
-#     inline_keyboard=buttons)
-    
-#     return kb
-
-# def get_reply_kb():
-#     kb = ReplyKeyboardMarkup(
-#         resize_keyboard=True,   # клавиатура подгоняется под экран
-#         one_time_keyboard=True  # спрячется после нажатия
-#     )
-#     kb.add(KeyboardButton("Поделиться"))
-#     kb.add(KeyboardButton("Оставить отзыв"))
-#     return kb
 
 def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
@@ -105,22 +74,10 @@ def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
-class ShareState(StatesGroup):
-    waiting_for_feedback = State()
 
-# @chat_router.message(Command(commands=["share"]))
-# async def leave_feedback_cmd(message: Message, state: FSMContext):
-#     try:
-#         user_lang = message.from_user.language_code
-#         await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML")
-#         await state.set_state(ShareState.waiting_for_feedback)
-#     except Exception as ex:
-#         logger.error(ex)
-
-@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*|.*soundcloud.*'))
+@chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*song.*|.*track.*|.*\?i=.*|.*watch\?v=.*|.*\?si=.*|.*soundcloud.*|.*.link.*'))
 async def search_tracks(message: Message, state: FSMContext):
-    user_id = message.from_user.id
-    user_lang = message.from_user.language_code
+    user_id, user_lang = await get_user_state_data(state)
     message_text = message.text
 
     try:
@@ -151,9 +108,8 @@ async def search_tracks(message: Message, state: FSMContext):
 
 
 @chat_router.message(F.text and F.text.startswith("https") and F.text.regexp(r'.*album.*|.*playlist.*'))#F.regexp(r'.*album.*'))
-async def search_albums(message: Message):
-    user_id = message.from_user.id
-    user_lang = message.from_user.language_code
+async def search_albums(message: Message, state: FSMContext):
+    user_id, user_lang = await get_user_state_data(state)
     message_text = message.text
 
     try:
@@ -212,10 +168,9 @@ async def search_custom(message: Message):
 
     
 @chat_router.message(F.voice)
-async def search_voice(message: Message):
+async def search_voice(message: Message, state: FSMContext):
     try:
-        user_id = message.from_user.id
-        user_lang = message.from_user.language_code
+        user_id, user_lang = await get_user_state_data(state)
         file_id = message.voice.file_id
         file_info = await message.bot.get_file(file_id)
             

@@ -16,31 +16,39 @@ class UserCheckMiddleware(BaseMiddleware):
         self,
         handler: Callable[[TelegramObject, dict[str, Any]], Awaitable[Any]],
         event: TelegramObject,
-        data: dict[str, Any],
+        data: dict[str, Any]
     ) -> Any:
         # Проверяем, что это сообщение (а не callback_query и т.д.)
         if event.event_type == "message":
             message = event.message
             try:
                 text = message.text
-                if text:
-                    args = text.split(" ")[-1] if text.startswith("/start") else None
-                    if args and args.startswith('ref_'):
-                        referrer_id = int(args[4:]) 
-                    else:
-                        referrer_id = None
+                
+                state_data = await data["state"].get_data()
+                user_data = state_data.get("user_data")
+                
+                if user_data is None:
+                    resp = get_user(message.from_user.id)
+                    user_data = resp.json()
                     
-                resp = get_user(message.from_user.id)
-                # resp = get_user(1337)
+                    
+                    if text:
+                        args = text.split(" ")[-1] if text.startswith("/start") else None
+                        if args and args.startswith('ref_'):
+                            referrer_id = int(args[4:]) 
+                        else:
+                            referrer_id = None
 
-                if resp.status_code == 404:
-                    add_user(
-                        message.from_user.id,
-                        message.from_user.username,
-                        message.from_user.first_name,
-                        message.from_user.language_code,
-                        referrer_id
-                    )
+                    if resp.status_code == 404:
+                        user_data = add_user(
+                            message.from_user.id,
+                            message.from_user.username,
+                            message.from_user.first_name,
+                            message.from_user.language_code,
+                            referrer_id
+                        ).json()
+                    else:
+                        await data["state"].update_data(user_data=user_data)
             except Exception as ex:
                 logger.error(ex)
 

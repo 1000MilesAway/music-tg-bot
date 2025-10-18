@@ -17,6 +17,7 @@ def add_user(id, username, real_name, lang, referrer_id):
     }
     response = requests.post(f"{API_URL}/tg/users", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
     response.raise_for_status()
+    return response
 
     
         

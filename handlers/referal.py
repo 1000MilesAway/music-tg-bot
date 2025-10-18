@@ -1,13 +1,12 @@
 from aiogram import types
 from aiogram import Router, F
-from aiogram.filters import Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.types import CallbackQuery
-from aiogram.types import FSInputFile
+from aiogram.fsm.context import FSMContext
 
 from utils.phrases import get_translation
-from db.users import get_user
 from utils.settings import BOT_USERNAME
+from utils.state_manager import get_user_state_data
 
 referal_router = Router()
 
@@ -29,10 +28,8 @@ def get_back_kb(user_lang):
 
 
 @referal_router.callback_query(F.data == "ref")  
-async def menu_callback(callback: CallbackQuery):
-    user_id = callback.message.chat.id
-    user_data = get_user(user_id).json()
-    user_lang = user_data["lang"]
+async def menu_callback(callback: CallbackQuery, state: FSMContext):
+    user_id, user_lang = await get_user_state_data(state)
 
     referral_link = f"https://t.me/{BOT_USERNAME}?start=ref_{user_id}"
 

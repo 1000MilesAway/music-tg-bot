@@ -16,6 +16,7 @@ from handlers.feedback import feedback_router
 from handlers.referal import referal_router
 # from handlers.hello import hello_router
 from handlers.language import language_router
+from handlers.suggestion_search import suggestion_router
 
 from utils.settings import TG_TOKEN, ADMIN_ID
 from utils.register import UserCheckMiddleware
@@ -28,6 +29,7 @@ dp = Dispatcher()
 dp.update.outer_middleware(UserCheckMiddleware()) 
 
 # dp.include_router(hello_router)
+# dp.include_router(suggestion_router)
 dp.include_router(feedback_router)
 dp.include_router(menu_router)
 dp.include_router(settings_router)
@@ -36,6 +38,7 @@ dp.include_router(chat_router)
 dp.include_router(admin_router)
 dp.include_router(referal_router)
 dp.include_router(language_router)
+
 
 
 async def main():

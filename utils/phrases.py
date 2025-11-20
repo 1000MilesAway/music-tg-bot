@@ -71,6 +71,7 @@ Enjoy!
         "feedback_button": "✏️ Leave feedback",
         "feedback_prompt": "✏️ Please write your feedback or suggestion. We appreciate your opinion!",
         "feedback_thanks": "✅ Thank you for your feedback! We will definitely review it.",
+        "feedback_error": "There was an error sending feedback. Please try again later.",
         "feedback_cancelled": "❌ Feedback submission cancelled."
 
     },
@@ -146,6 +147,7 @@ Enjoy!
         "feedback_button": "✏️ Оставить отзыв",
         "feedback_prompt": "✏️ Пожалуйста, напишите ваш отзыв или предложение. Мы ценим ваше мнение!",
         "feedback_thanks": "✅ Спасибо за ваш отзыв! Мы обязательно его рассмотрим.",
+        "feedback_error": "Произошла ошибка при отправке фидбека. Попробуйте позже.",
         "feedback_cancelled": "❌ Отправка фидбека отменена.",
     }
 }

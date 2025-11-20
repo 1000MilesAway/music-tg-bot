@@ -29,7 +29,7 @@ dp = Dispatcher()
 dp.update.outer_middleware(UserCheckMiddleware()) 
 
 # dp.include_router(hello_router)
-# dp.include_router(suggestion_router)
+dp.include_router(suggestion_router)
 dp.include_router(feedback_router)
 dp.include_router(menu_router)
 dp.include_router(settings_router)

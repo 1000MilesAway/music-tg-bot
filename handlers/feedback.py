@@ -85,7 +85,7 @@ async def process_feedback(message: Message, state: FSMContext, bot):
         
     except Exception as ex:
         logger.error(f"Ошибка при отправке фидбека: {ex}")
-        await message.reply("Произошла ошибка при отправке фидбека. Попробуйте позже.")
+        await message.reply(get_translation("feedback_error", user_lang))
         await state.clear()
 
 # Обработчик отмены (опционально)

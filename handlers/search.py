@@ -68,8 +68,8 @@ def get_kb(user_lang, urls, multilink):
 
 def get_exceed_kb(user_lang) -> InlineKeyboardMarkup:
     buttons = [
-        [InlineKeyboardButton(text="🛒 Купить", callback_data="buy")],
-        [InlineKeyboardButton(text="🔗 Поделиться", callback_data="share")],
+        [InlineKeyboardButton(text=get_translation("buy_button", user_lang), callback_data="buy")],
+        [InlineKeyboardButton(text=get_translation("ref_button", user_lang), callback_data="share")],
         [InlineKeyboardButton(text=get_translation("back_button", user_lang), callback_data="menu")]
     ]
     return InlineKeyboardMarkup(inline_keyboard=buttons)

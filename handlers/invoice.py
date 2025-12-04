@@ -160,21 +160,7 @@ async def cancel_payment(callback: CallbackQuery, state: FSMContext):
     except Exception as ex:
         logger.error(ex)
 
-# @invoice_router.message(Payment.waiting_for_payment)
-# async def custom_order_process(message: Message, state: FSMContext):
-#     user_request = message.text
-#     user_info = f"{message.from_user.full_name} (@{message.from_user.username})"
-#     user_lang = message.from_user.language_code
-    
-#     print(f"Новый индивидуальный заказ от {user_info}:\n\n{user_request}")
 
-#     # Отвечаем пользователю
-#     await message.reply(get_translation("order_thanks", user_lang))
-
-#     # Выходим из состояния
-#     await state.clear()   
-
-    
 @invoice_router.message(F.successful_payment)
 async def success_payment_handler(message: Message):
     try:

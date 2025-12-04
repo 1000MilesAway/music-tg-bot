@@ -23,7 +23,7 @@ def get_main_menu_kb(user_lang) -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text=get_translation("search_settings_button", user_lang), callback_data="settings")],
         [InlineKeyboardButton(text=get_translation("ref_button", user_lang), callback_data="ref")],
         # [InlineKeyboardButton(text=get_translation("ref_button", user_lang), switch_inline_query="share")],
-        [InlineKeyboardButton(text=get_translation("buy_button", user_lang), callback_data="buy")],
+        # [InlineKeyboardButton(text=get_translation("buy_button", user_lang), callback_data="buy")],
         [InlineKeyboardButton(text=get_translation("language_button", user_lang), callback_data="language")],
         
     ]
@@ -53,8 +53,6 @@ async def cmd_start(message: types.Message, state: FSMContext):
     await message.answer(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb(user_lang))
 
 @menu_router.callback_query(F.data == "menu")  
-async def menu_callback(callback: CallbackQuery):
-    user_id = callback.message.chat.id
-    user_data = get_user(user_id).json()
-    user_lang = user_data["lang"]
+async def menu_callback(callback: CallbackQuery, state: FSMContext):
+    user_id, user_lang = await get_user_state_data(state)
     await callback.message.edit_text(get_translation("menu_prompt", user_lang), reply_markup=get_main_menu_kb(user_lang))

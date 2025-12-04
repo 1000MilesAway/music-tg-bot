@@ -137,9 +137,8 @@ async def search_albums(message: Message, state: FSMContext):
         
         
 @chat_router.message(F.text)#F.regexp(r'.*album.*'))
-async def search_custom(message: Message):
-    user_id = message.from_user.id
-    user_lang = message.from_user.language_code
+async def search_custom(message: Message, state: FSMContext):
+    user_id, user_lang = await get_user_state_data(state)
     message_text = message.text
 
     if message_text.startswith("https"):

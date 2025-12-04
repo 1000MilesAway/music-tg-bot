@@ -7,7 +7,7 @@ from aiogram.fsm.state import StatesGroup
 
 from utils.phrases import get_translation
 from db.users import get_user, update_user_lang
-
+from utils.state_manager import get_user_state_data
 logger = logging.getLogger(__name__)
 language_router = Router()
 
@@ -38,9 +38,8 @@ def get_language_kb(current_lang: str) -> InlineKeyboardMarkup:
 @language_router.callback_query(F.data == "language")
 async def language_menu(callback: CallbackQuery, state: FSMContext):
     try:
+        user_id, user_lang = await get_user_state_data(state)
         message = callback.message
-        user_data = get_user(message.chat.id).json()
-        user_lang = user_data["lang"]
 
         await state.update_data(user_lang=user_lang)
 

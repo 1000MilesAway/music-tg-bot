@@ -49,8 +49,7 @@ async def leave_feedback_cmd(message: Message, state: FSMContext):
 async def leave_feedback(callback: CallbackQuery, state: FSMContext):
     try:
         message = callback.message
-        user_data = get_user(message.chat.id).json()
-        user_lang = user_data["lang"]
+        user_id, user_lang = await get_user_state_data(state)
         await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML", reply_markup=get_cancel_kb(user_lang))
         await state.set_state(FeedbackState.waiting_for_feedback)
     except Exception as ex:
@@ -76,7 +75,7 @@ async def cancel_feedback(callback: CallbackQuery, state: FSMContext):
 async def process_feedback(message: Message, state: FSMContext, bot):
     try:
         user = message.from_user
-        user_lang = user.language_code
+        user_id, user_lang = await get_user_state_data(state)
         
         # Формируем сообщение для админа
         feedback_text = f"📝 Новый фидбек от пользователя:\n\n"

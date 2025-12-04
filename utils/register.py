@@ -146,7 +146,7 @@ class UserCheckMiddleware(BaseMiddleware):
                 }
 
                 if diff:
-                    update_user(after["id"], diff)
+                    update_user(after["tg_id"], diff)
             return result
         except Exception as e:
             logger.error(f"UserCheckMiddleware Error: {e}")

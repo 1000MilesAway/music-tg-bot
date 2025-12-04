@@ -7,7 +7,7 @@ from aiogram.fsm.state import StatesGroup
 
 from utils.phrases import get_translation
 from db.users import get_user, update_user_lang
-from utils.state_manager import get_user_state_data
+from utils.state_manager import get_user_state_data, update_user_state_data
 logger = logging.getLogger(__name__)
 language_router = Router()
 
@@ -58,13 +58,13 @@ async def set_language(callback: CallbackQuery, state: FSMContext):
         new_lang = callback.data.split("_")[2]
 
         message = callback.message
-        user_data = get_user(message.chat.id).json()
 
         # обновляем язык в БД
-        update_user_lang(callback.from_user.id, new_lang)
+        # update_user_lang(callback.from_user.id, new_lang)
 
-        await state.update_data(user_lang=new_lang)
+        # await state.update_data(user_lang=new_lang)
 
+        await update_user_state_data(state, lang=new_lang)
 
 
         await callback.answer(get_translation("language_changed", new_lang))

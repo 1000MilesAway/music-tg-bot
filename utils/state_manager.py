@@ -21,4 +21,16 @@ async def get_user_services(state: FSMContext):
     user_data = state_data.get("user_data")
     
     return user_data["enabled_services"]
-    
+
+
+async def update_user_state_data(state: FSMContext, **changes):
+    data = await state.get_data()
+    user_data = data.get("user_data", {})
+
+    # применяем изменения
+    for k, v in changes.items():
+        user_data[k] = v
+
+    # сохраняем назад
+    await state.update_data(user_data=user_data)
+    return user_data

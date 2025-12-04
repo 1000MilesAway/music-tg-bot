@@ -48,20 +48,20 @@ async def main():
 
     ]
     
-    commands_ru = [
-        BotCommand(command="start", description="Начать общение"),
-        BotCommand(command="feedback", description="Связаться"),
-    ]
+    # commands_ru = [
+    #     BotCommand(command="start", description="Начать общение"),
+    #     BotCommand(command="feedback", description="Связаться"),
+    # ]
     
     commands_admin = [
         # BotCommand(command="daily_log", description="LOG"),
     ]
     bot = Bot(token=TG_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     await bot.set_my_commands(commands, language_code="en")
-    await bot.set_my_commands(commands_ru, language_code="ru")
+    # await bot.set_my_commands(commands_ru, language_code="ru")
     
     
-    commands_admin += commands_ru
+    # commands_admin += commands_ru
     # for admin in ADMIN_ID:
     #     await bot.set_my_commands(commands_admin, scope=BotCommandScopeChat(chat_id=admin))
 

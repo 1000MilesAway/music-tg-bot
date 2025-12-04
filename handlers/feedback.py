@@ -9,6 +9,8 @@ from aiogram.types import CallbackQuery
 from utils.phrases import get_translation
 from utils.settings import ADMIN_ID
 from db.users import get_user
+from utils.state_manager import get_user_state_data
+
 logger = logging.getLogger(__name__)
 
 
@@ -36,7 +38,8 @@ class FeedbackState(StatesGroup):
 @feedback_router.message(Command(commands=["feedback"]))
 async def leave_feedback_cmd(message: Message, state: FSMContext):
     try:
-        user_lang = message.from_user.language_code
+        user_id, user_lang = await get_user_state_data(state)
+
         await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML", reply_markup=get_cancel_kb(user_lang))
         await state.set_state(FeedbackState.waiting_for_feedback)
     except Exception as ex:
@@ -50,6 +53,22 @@ async def leave_feedback(callback: CallbackQuery, state: FSMContext):
         user_lang = user_data["lang"]
         await message.reply(get_translation("feedback_prompt", user_lang), parse_mode="HTML", reply_markup=get_cancel_kb(user_lang))
         await state.set_state(FeedbackState.waiting_for_feedback)
+    except Exception as ex:
+        logger.error(ex)
+
+
+@feedback_router.callback_query(F.data == 'cancel_feedback')
+async def cancel_feedback(callback: CallbackQuery, state: FSMContext):
+    try:
+        message = callback.message
+        user_id, user_lang = await get_user_state_data(state)
+        current_state = await state.get_state()
+        if current_state == FeedbackState.waiting_for_feedback:
+            await message.edit_text(
+                get_translation("feedback_cancelled", user_lang),
+                reply_markup=get_back_kb(user_lang)
+            )
+            await state.clear()
     except Exception as ex:
         logger.error(ex)
 
@@ -88,17 +107,3 @@ async def process_feedback(message: Message, state: FSMContext, bot):
         await message.reply(get_translation("feedback_error", user_lang))
         await state.clear()
 
-# Обработчик отмены (опционально)
-@feedback_router.message(Command(commands=["cancel_feedback"]))
-async def cancel_feedback(message: Message, state: FSMContext):
-    try:
-        current_state = await state.get_state()
-        if current_state == FeedbackState.waiting_for_feedback:
-            user_lang = message.from_user.language_code
-            await message.reply(
-                get_translation("feedback_cancelled", user_lang),
-                reply_markup=get_back_kb(user_lang)
-            )
-            await state.clear()
-    except Exception as ex:
-        logger.error(ex)

@@ -33,7 +33,7 @@ async def menu_callback(callback: CallbackQuery, state: FSMContext):
 
     referral_link = f"https://t.me/{BOT_USERNAME}?start=ref_{user_id}"
 
-    text = get_translation("ref_prompt", user_lang)
+    text = get_translation("menu_prompt", user_lang)
     await callback.answer()
 
     path_to_photo = "./media/ref_img.jpg"

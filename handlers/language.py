@@ -18,7 +18,7 @@ class Settings(StatesGroup):
 def get_language_kb(current_lang: str) -> InlineKeyboardMarkup:
     buttons = []
 
-    langs = {"ru": "🇷🇺 Русский", "en": "🇺🇸 English"}
+    langs = {"ru": "🇷🇺 Русский", "en": "🇺🇸 English", "fr": "🇫🇷 Français", "es": "🇪🇸 Español", "pt": "🇵🇹 Português", "de": "🇩🇪 Deutsch","it": "🇮🇹 Italiano"}
     for code, title in langs.items():
         if code == current_lang:
             text = f"{title}"
@@ -52,8 +52,8 @@ async def language_menu(callback: CallbackQuery, state: FSMContext):
     except Exception as ex:
         logger.error(ex)
 
-
-@language_router.callback_query(F.data.regexp(r"^set_lang_(ru|en)$"))
+# @language_router.callback_query(F.data.regexp(r"^set_lang_(ru|en|fr)$"))
+@language_router.callback_query(F.data.startswith("set_lang_"))
 async def set_language(callback: CallbackQuery, state: FSMContext):
     try:
         new_lang = callback.data.split("_")[2]

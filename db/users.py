@@ -63,3 +63,9 @@ def update_user_lang(id, lang):
     }
     response = requests.post(f"{API_URL}/tg/users/lang/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
     response.raise_for_status()
+    
+    
+def update_user(id, data):
+    response = requests.put(f"{API_URL}/tg/users/{id}", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
+    response.raise_for_status()
+    return response

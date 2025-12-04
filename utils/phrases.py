@@ -629,7 +629,259 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
     "feedback_thanks": "✅ 피드백 감사합니다! 꼭 확인하겠습니다.",
     "feedback_error": "피드백 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
     "feedback_cancelled": "❌ 피드백 제출이 취소되었습니다."
+},
+"hi": {
+    "menu_prompt": 
+"नमस्ते, मैं Linkulus हूँ। मुझे इसलिए बनाया गया है ताकि आप अपनी संगीत को और लोगों के साथ साझा कर सकें।\n\n" +
+"आप मुझे किसी ट्रैक का लिंक देंगे — मैं आपको उस ट्रैक का सभी स्ट्रीमिंग प्लेटफॉर्म पर मल्टी-लिंक दूँगा।\n\n" +
+"या:\n\n" +
+"आप मुझे ट्रैक का शीर्षक टेक्स्ट के रूप में भेजेंगे — मैं आपको मल्टी-लिंक दूँगा।\n\n" +
+"या:\n\n" +
+"आप मुझे वॉइस मैसेज के माध्यम से ट्रैक सुनने देंगे — मैं आपको मल्टी-लिंक दूँगा।\n\n" +
+"Telegram में मल्टी-लिंक के साथ, मैं उसी मल्टी-लिंक के साथ एक वेब पेज भी बनाता हूँ ताकि आप Telegram के बाहर भी साझा कर सकें। आनंद लें!",
+
+    "invoice_prompt": "पहले 50 लिंक Linkulus द्वारा मुफ्त में प्रोसेस किए जाते हैं। इसके बाद, प्रति माह 5 लिंक की सीमा लागू होती है। यदि आप सेवा का असीमित उपयोग करना चाहते हैं, तो किसी सदस्यता योजना का चयन करें।",
+    "settings_prompt": "उन सेवाओं का चयन करें जहाँ मैं खोज करूँगा",
+    "proceed_payment_prompt": "भुगतान करने के लिए लिंक पर जाएँ",
+    "success_payment_prompt": "भुगतान सफल",
+    "quota_exceed_prompt": "भाई, आपने अपनी 30 मुफ्त खोज अनुरोधों का उपयोग कर लिया है। अब से मैं केवल भुगतान के लिए काम करूँगा।",
+
+    "share_prompt": "आपकी खोज प्रकाशित हो गई है। यहाँ है <a href='{}'>लिंक</a>",
+    "ref_prompt_pre": "⬇️ इस संदेश को अपने दोस्तों के साथ साझा करें",
+
+    "choose_language_prompt": "अपनी भाषा चुनें",
+    "language_changed": "भाषा बदल दी गई है",
+
+    "invite_button": "जुड़ें",
+        
+    "back_button": "वापस ⏪",
+    "cancel_button": "रद्द करें ❌",
+    "payment_button": "भुगतान करें",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ खोज सेटिंग्स",
+    "ref_button": "🔗 आमंत्रण",
+    "buy_button": "🛒 खरीदें",
+    "language_button": "🌎 भाषा",
+    "not_found": ": नहीं मिला",
+    "not_found_url": "नहीं मिला",
+    "invalid_link": "अमान्य लिंक प्रारूप",
+
+    "sub_prompt": "आपकी सदस्यता: ",
+    "free": "मुफ़्त",
+    "vip": "VIP",
+    "already_vip": "आप पहले से ही सदस्य हैं",
+
+    "share_button": "🔊 कहीं भी साझा करें",
+
+    "feedback_button": "✏️ प्रतिक्रिया दें",
+    "feedback_prompt": "✏️ कृपया अपनी प्रतिक्रिया या सुझाव लिखें। हम आपकी राय की सराहना करते हैं!",
+    "feedback_thanks": "✅ आपकी प्रतिक्रिया के लिए धन्यवाद! हम इसे अवश्य समीक्षा करेंगे।",
+    "feedback_error": "प्रतिक्रिया भेजने में त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
+    "feedback_cancelled": "❌ प्रतिक्रिया भेजना रद्द कर दिया गया।"
+},
+"tr": {
+    "menu_prompt": 
+"Merhaba, ben Linkulus. Müzikleri daha fazla kişiyle paylaşabilmen için yaratıldım.\n\n" +
+"Bana bir şarkının linkini ver — sana o şarkının tüm müzik platformlarındaki çoklu linkini veririm.\n\n" +
+"Ya da:\n\n" +
+"Bana şarkının adını metin olarak gönder — sana çoklu linkini veririm.\n\n" +
+"Ya da:\n\n" +
+"Şarkıyı sesli mesajla dinlememe izin ver — sana çoklu linkini veririm.\n\n" +
+"Telegram'da çoklu linkin yanı sıra, aynı çoklu link ile Telegram dışındaki paylaşım için bir web sayfası da oluşturuyorum. Keyfini çıkar!",
+
+    "invoice_prompt": "İlk 50 link Linkulus tarafından ücretsiz işlenir. Bundan sonra ayda 5 link ile sınırlıdır. Servisi limitsiz kullanmak istersen bir abonelik planı seç.",
+    "settings_prompt": "Arama yapacağım servisleri seçin",
+    "proceed_payment_prompt": "Ödeme yapmak için linke tıklayın",
+    "success_payment_prompt": "Ödeme başarılı",
+    "quota_exceed_prompt": "Kanka, 30 ücretsiz arama hakkını kullandın. Bundan sonra ücretli çalışacağım.",
+
+    "share_prompt": "Keşfiniz yayınlandı. İşte <a href='{}'>link</a>",
+    "ref_prompt_pre": "⬇️ Bu mesajı arkadaşlarına ilet",
+
+    "choose_language_prompt": "Dilini seç",
+    "language_changed": "Dil değiştirildi",
+
+    "invite_button": "Katıl",
+        
+    "back_button": "Geri ⏪",
+    "cancel_button": "İptal ❌",
+    "payment_button": "Öde",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ Arama ayarları",
+    "ref_button": "🔗 Davet et",
+    "buy_button": "🛒 Satın al",
+    "language_button": "🌎 Dil",
+    "not_found": ": bulunamadı",
+    "not_found_url": "Bulunamadı",
+    "invalid_link": "Geçersiz link formatı",
+
+    "sub_prompt": "Aboneliğiniz: ",
+    "free": "Ücretsiz",
+    "vip": "VIP",
+    "already_vip": "Zaten bir aboneliğiniz var",
+
+    "share_button": "🔊 Her yerde paylaş",
+
+    "feedback_button": "✏️ Geri bildirim bırak",
+    "feedback_prompt": "✏️ Lütfen geri bildiriminizi veya önerinizi yazın. Görüşünüzü önemsiyoruz!",
+    "feedback_thanks": "✅ Geri bildiriminiz için teşekkürler! Kesinlikle inceleyeceğiz.",
+    "feedback_error": "Geri bildirim gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+    "feedback_cancelled": "❌ Geri bildirim gönderimi iptal edildi."
+},
+"ar": {
+    "menu_prompt": 
+"مرحباً، أنا Linkulus. تم إنشائي حتى تتمكن من مشاركة الموسيقى مع المزيد من الأشخاص.\n\n" +
+"أرسل لي رابط الأغنية — سأعطيك رابطًا متعدد المنصات لتلك الأغنية على جميع منصات البث.\n\n" +
+"أو:\n\n" +
+"أرسل لي اسم الأغنية كنص — سأعطيك رابطًا متعدد المنصات.\n\n" +
+"أو:\n\n" +
+"دعني أستمع إلى الأغنية عبر رسالة صوتية — سأعطيك رابطًا متعدد المنصات.\n\n" +
+"بالإضافة إلى الرابط المتعدد في Telegram، أقوم أيضًا بإنشاء صفحة ويب بنفس الرابط لمشاركته خارج Telegram. استمتع!",
+
+    "invoice_prompt": "أول 50 رابط يتم معالجتها مجانًا بواسطة Linkulus. بعد ذلك، يتم تطبيق حد 5 روابط شهريًا. إذا كنت ترغب في استخدام الخدمة دون حدود، اختر إحدى خطط الاشتراك.",
+    "settings_prompt": "اختر الخدمات التي سأبحث فيها",
+    "proceed_payment_prompt": "اتبع الرابط للدفع",
+    "success_payment_prompt": "تم الدفع بنجاح",
+    "quota_exceed_prompt": "يا صديقي، لقد استخدمت 30 طلب بحث مجانية لديك. من الآن فصاعدًا سأعمل مقابل الدفع.",
+
+    "share_prompt": "تم نشر اكتشافك. إليك <a href='{}'>الرابط</a>",
+    "ref_prompt_pre": "⬇️ قم بإعادة توجيه هذه الرسالة إلى أصدقائك",
+
+    "choose_language_prompt": "اختر لغتك",
+    "language_changed": "تم تغيير اللغة",
+
+    "invite_button": "انضم",
+        
+    "back_button": "عودة ⏪",
+    "cancel_button": "إلغاء ❌",
+    "payment_button": "ادفع",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ إعدادات البحث",
+    "ref_button": "🔗 دعوة",
+    "buy_button": "🛒 شراء",
+    "language_button": "🌎 اللغة",
+    "not_found": ": لم يتم العثور عليه",
+    "not_found_url": "لم يتم العثور عليه",
+    "invalid_link": "تنسيق الرابط غير صالح",
+
+    "sub_prompt": "اشتراكك: ",
+    "free": "مجاني",
+    "vip": "VIP",
+    "already_vip": "لديك اشتراك بالفعل",
+
+    "share_button": "🔊 شارك في أي مكان",
+
+    "feedback_button": "✏️ أرسل ملاحظات",
+    "feedback_prompt": "✏️ يرجى كتابة ملاحظاتك أو اقتراحك. نحن نقدر رأيك!",
+    "feedback_thanks": "✅ شكرًا لملاحظاتك! سنقوم بمراجعتها بالتأكيد.",
+    "feedback_error": "حدث خطأ أثناء إرسال الملاحظات. يرجى المحاولة مرة أخرى لاحقًا.",
+    "feedback_cancelled": "❌ تم إلغاء إرسال الملاحظات."
+},
+"ua": {
+    "menu_prompt": 
+"Привіт, я Linkulus. Мене створено, щоб ти міг ділитися музикою з більшою кількістю людей.\n\n" +
+"Ти надсилаєш мені посилання на трек — я даю тобі мульти-посилання на цей трек на всіх стрімінгових платформах.\n\n" +
+"Або:\n\n" +
+"Ти надсилаєш мені назву треку текстом — я даю тобі мульти-посилання.\n\n" +
+"Або:\n\n" +
+"Ти дозволяєш мені послухати трек через голосове повідомлення — я даю тобі мульти-посилання.\n\n" +
+"Окрім мульти-посилання в Telegram, я також генерую веб-сторінку з тим самим мульти-посиланням для спільного використання поза Telegram. Насолоджуйся!",
+
+    "invoice_prompt": "Перші 50 посилань обробляються Linkulus безкоштовно. Після цього діє обмеження 5 посилань на місяць. Якщо хочеш користуватися сервісом без обмежень, обери один із планів підписки.",
+    "settings_prompt": "Виберіть сервіси, у яких я шукатиму",
+    "proceed_payment_prompt": "Перейдіть за посиланням для оплати",
+    "success_payment_prompt": "Оплата успішна",
+    "quota_exceed_prompt": "Бро, ти використав свої 30 безкоштовних пошукових запитів. Відтепер я працюю лише за оплату.",
+
+    "share_prompt": "Ваше відкриття опубліковано. Ось <a href='{}'>посилання</a>",
+    "ref_prompt_pre": "⬇️ Перешліть це повідомлення своїм друзям",
+
+    "choose_language_prompt": "Оберіть мову",
+    "language_changed": "Мову змінено",
+
+    "invite_button": "Приєднатись",
+        
+    "back_button": "Назад ⏪",
+    "cancel_button": "Скасувати ❌",
+    "payment_button": "Оплатити",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ Налаштування пошуку",
+    "ref_button": "🔗 Запросити",
+    "buy_button": "🛒 Купити",
+    "language_button": "🌎 Мова",
+    "not_found": ": не знайдено",
+    "not_found_url": "Не знайдено",
+    "invalid_link": "Неправильний формат посилання",
+
+    "sub_prompt": "Ваша підписка: ",
+    "free": "Безкоштовно",
+    "vip": "VIP",
+    "already_vip": "Ви вже маєте підписку",
+
+    "share_button": "🔊 Поділитися будь-де",
+
+    "feedback_button": "✏️ Залишити відгук",
+    "feedback_prompt": "✏️ Будь ласка, напишіть ваш відгук або пропозицію. Ми цінуємо вашу думку!",
+    "feedback_thanks": "✅ Дякуємо за ваш відгук! Ми обов'язково його розглянемо.",
+    "feedback_error": "Сталася помилка під час надсилання відгуку. Будь ласка, спробуйте пізніше.",
+    "feedback_cancelled": "❌ Надсилання відгуку скасовано."
 }
+
+
+
+
 
 
 

@@ -443,7 +443,195 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
     "feedback_thanks": "✅ Grazie per il tuo feedback! Lo esamineremo.",
     "feedback_error": "Si è verificato un errore durante l’invio del feedback. Riprova più tardi.",
     "feedback_cancelled": "❌ Invio del feedback annullato."
+},
+"jp": {
+    "menu_prompt":
+"こんにちは、Linkulus（リンキュラス）です。あなたが音楽をもっと多くの人と共有できるように作られました。\n\n" +
+"曲のリンクを送ってくれれば、その曲がすべての音楽ストリーミングサービスで聴けるマルチリンクをお返しします。\n\n" +
+"または：\n\n" +
+"曲名をテキストで送ってくれれば、マルチリンクをお返しします。\n\n" +
+"さらに：\n\n" +
+"ボイスメッセージで曲を聞かせてくれれば、マルチリンクをお返しします。\n\n" +
+"Telegram でマルチリンクを送るだけでなく、共有用のウェブページも自動で生成します。気軽に使ってください！",
+
+    "invoice_prompt": "最初の50リンクまでは無料で利用できます。その後は月5リンクの制限が適用されます。制限なく利用したい場合は、サブスクリプションプランをご購入ください。",
+    "settings_prompt": "検索するサービスを選択してください",
+    "proceed_payment_prompt": "支払いリンクにアクセスしてください",
+    "success_payment_prompt": "支払いが完了しました",
+    "quota_exceed_prompt": "あなたは30回の無料検索を使い切りました。これ以降は有料での対応となります。",
+
+    "share_prompt": "あなたの発見が公開されました。こちらが<a href='{}'>リンク</a>です",
+    "ref_prompt_pre": "⬇️ このメッセージを友達に転送してください",
+
+    "choose_language_prompt": "言語を選択してください",
+    "language_changed": "言語が変更されました",
+
+    "invite_button": "参加する",
+        
+    "back_button": "戻る ⏪",
+    "cancel_button": "キャンセル ❌",
+    "payment_button": "支払う",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ 検索設定",
+    "ref_button": "🔗 友達招待",
+    "buy_button": "🛒 購入",
+    "language_button": "🌎 言語",
+    "not_found": "：見つかりませんでした",
+    "not_found_url": "見つかりません",
+    "invalid_link": "リンク形式が無効です",
+
+    "sub_prompt": "あなたのサブスクリプション：",
+    "free": "無料",
+    "vip": "VIP",
+    "already_vip": "すでにサブスクリプションに加入しています",
+
+    "share_button": "🔊 どこでも共有",
+
+    "feedback_button": "✏️ フィードバックを送る",
+    "feedback_prompt": "✏️ ご意見やご提案を書いてください。あなたのフィードバックはとても大切です！",
+    "feedback_thanks": "✅ フィードバックありがとうございます！必ず確認いたします。",
+    "feedback_error": "フィードバックの送信中にエラーが発生しました。後でもう一度お試しください。",
+    "feedback_cancelled": "❌ フィードバックの送信がキャンセルされました。"
+},
+"zh": {
+    "menu_prompt":
+"你好，我是 Linkulus。我被创建出来，是为了帮助你把音乐分享给更多人。\n\n" +
+"你给我发送一首歌的链接——我会把这首歌在所有流媒体平台上的多平台链接发给你。\n\n" +
+"或者：\n\n" +
+"你把歌曲名称发给我——我也会生成多平台链接给你。\n\n" +
+"又或者：\n\n" +
+"你通过语音消息把歌曲播放给我听——我同样会给你多平台链接。\n\n" +
+"除了在 Telegram 中发送多平台链接之外，我还会生成一个网页，方便你在 Telegram 外分享。尽情使用吧！",
+
+    "invoice_prompt": "前 50 个链接可免费使用 Linkulus。之后每月将限制 5 个链接。如果你想无限制使用该服务，请选择订阅方案。",
+    "settings_prompt": "请选择我应当搜索的平台",
+    "proceed_payment_prompt": "请点击链接进行支付",
+    "success_payment_prompt": "支付成功",
+    "quota_exceed_prompt": "兄弟，你已经用完 30 次免费搜索。从现在起需要付费使用。",
+
+    "share_prompt": "你的分享已发布。这里是<a href='{}'>链接</a>",
+    "ref_prompt_pre": "⬇️ 将这条消息转发给你的朋友",
+
+    "choose_language_prompt": "请选择语言",
+    "language_changed": "语言已更改",
+
+    "invite_button": "加入",
+        
+    "back_button": "返回 ⏪",
+    "cancel_button": "取消 ❌",
+    "payment_button": "支付",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ 搜索设置",
+    "ref_button": "🔗 邀请",
+    "buy_button": "🛒 购买",
+    "language_button": "🌎 语言",
+    "not_found": "：未找到",
+    "not_found_url": "未找到",
+    "invalid_link": "链接格式无效",
+
+    "sub_prompt": "你的订阅：",
+    "free": "免费",
+    "vip": "VIP",
+    "already_vip": "你已经拥有订阅",
+
+    "share_button": "🔊 随处分享",
+
+    "feedback_button": "✏️ 提交反馈",
+    "feedback_prompt": "✏️ 请写下你的反馈或建议。我们非常重视你的意见！",
+    "feedback_thanks": "✅ 感谢你的反馈！我们会认真查看。",
+    "feedback_error": "发送反馈时发生错误，请稍后再试。",
+    "feedback_cancelled": "❌ 反馈提交已取消。"
+},
+"ko": {
+    "menu_prompt":
+"안녕하세요, 저는 Linkulus입니다. 여러분이 음악을 더 많은 사람들과 쉽게 공유할 수 있도록 만들어졌어요.\n\n" +
+"트랙 링크를 보내주시면 — 모든 스트리밍 플랫폼에서 들을 수 있는 멀티 링크를 만들어 드립니다.\n\n" +
+"또는:\n\n" +
+"노래 제목만 텍스트로 보내주셔도 — 멀티 링크를 드립니다.\n\n" +
+"또는:\n\n" +
+"보이스 메시지로 노래를 들려주시면 — 역시 멀티 링크를 드립니다.\n\n" +
+"Telegram에서 멀티 링크를 보내드릴 뿐만 아니라, Telegram 외부에서도 공유할 수 있도록 웹페이지도 생성해 드립니다. 편하게 사용해 주세요!",
+
+    "invoice_prompt": "처음 50개의 링크는 Linkulus가 무료로 처리합니다. 이후에는 한 달에 5개의 링크 제한이 적용됩니다. 제한 없이 사용하고 싶다면 구독 플랜을 선택해 주세요.",
+    "settings_prompt": "검색할 서비스를 선택하세요",
+    "proceed_payment_prompt": "결제 링크로 이동하세요",
+    "success_payment_prompt": "결제 성공",
+    "quota_exceed_prompt": "형님, 이미 무료 검색 30회를 모두 사용하셨어요. 이제부터는 유료로 이용 가능합니다.",
+
+    "share_prompt": "당신의 발견이 게시되었습니다. <a href='{}'>링크</a>를 확인하세요",
+    "ref_prompt_pre": "⬇️ 이 메시지를 친구들에게 전달하세요",
+
+    "choose_language_prompt": "언어를 선택하세요",
+    "language_changed": "언어가 변경되었습니다",
+
+    "invite_button": "참여하기",
+        
+    "back_button": "뒤로 ⏪",
+    "cancel_button": "취소 ❌",
+    "payment_button": "결제",
+
+    "spotify_button": "Spotify",
+    "yandex_button": "Yandex Music",
+    "deezer_button": "Deezer",
+    "youtube_button": "YouTube Music",
+    "apple_button": "Apple Music",
+    "amazon_button": "Amazon Music",
+    "shazam_button": "Shazam",
+    "bandcamp_button": "Bandcamp",
+    "soundcloud_button": "Soundcloud",
+    "tidal_button": "Tidal",
+    "mts_button": "MTS Music",
+    "tiktok_button": "TikTok",
+
+    "search_settings_button": "⚙️ 검색 설정",
+    "ref_button": "🔗 초대",
+    "buy_button": "🛒 구매",
+    "language_button": "🌎 언어",
+    "not_found": ": 찾을 수 없음",
+    "not_found_url": "찾을 수 없음",
+    "invalid_link": "잘못된 링크 형식입니다",
+
+    "sub_prompt": "현재 구독 상태: ",
+    "free": "무료",
+    "vip": "VIP",
+    "already_vip": "이미 구독 중입니다",
+
+    "share_button": "🔊 어디든 공유하기",
+
+    "feedback_button": "✏️ 피드백 남기기",
+    "feedback_prompt": "✏️ 의견이나 제안을 작성해 주세요. 여러분의 피드백은 큰 도움이 됩니다!",
+    "feedback_thanks": "✅ 피드백 감사합니다! 꼭 확인하겠습니다.",
+    "feedback_error": "피드백 전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+    "feedback_cancelled": "❌ 피드백 제출이 취소되었습니다."
 }
+
+
 
 
 

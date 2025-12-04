@@ -18,7 +18,7 @@ class Settings(StatesGroup):
 def get_language_kb(current_lang: str) -> InlineKeyboardMarkup:
     buttons = []
 
-    langs = {"ru": "🇷🇺 Русский", "en": "🇺🇸 English", "fr": "🇫🇷 Français", "es": "🇪🇸 Español", "pt": "🇵🇹 Português", "de": "🇩🇪 Deutsch","it": "🇮🇹 Italiano"}
+    langs = {"en": "🇺🇸 English", "fr": "🇫🇷 Français", "es": "🇪🇸 Español", "pt": "🇵🇹 Português", "de": "🇩🇪 Deutsch","it": "🇮🇹 Italiano", "ru": "🇷🇺 Русский", "jp": "🇯🇵 日本語","zh": "🇨🇳 中文","ko": "🇰🇷 한국어"}
     for code, title in langs.items():
         if code == current_lang:
             text = f"{title}"

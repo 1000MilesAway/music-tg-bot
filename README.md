@@ -52,3 +52,8 @@ python main.py
 | `IS_PROD` | в проде адрес API берётся как http://music-api:8000 |
 | `PROXY_URL` | локальный прокси, если площадки недоступны напрямую |
 | `YOOKASSA_ID`, `YOOKASSA_TOKEN` | магазин в YooKassa |
+
+## Связанные репозитории
+
+- [music-api](https://github.com/1000MilesAway/music-api) - бэкенд, который бот вызывает
+- [share-service](https://github.com/1000MilesAway/share-service) - веб-страница мультиссылки

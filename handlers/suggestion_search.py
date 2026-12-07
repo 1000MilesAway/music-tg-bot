@@ -1,6 +1,7 @@
 from aiogram import Bot, Dispatcher, types
 from aiogram import F, Router
 import logging
+import os
 import requests
 
 import requests
@@ -54,10 +55,8 @@ async def inline_query_handler(query: types.InlineQuery, state: FSMContext):
 
 
 
-proxies = {
-        "http": "http://127.0.0.1:2080",
-        "https": "http://127.0.0.1:2080"
-    }
+_proxy = os.getenv("PROXY_URL", "").strip()
+proxies = {"http": _proxy, "https": _proxy} if _proxy else None
 
 def search_track(query: str):
     try:

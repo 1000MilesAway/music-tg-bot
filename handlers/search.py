@@ -14,7 +14,7 @@ from aiogram.exceptions import TelegramBadRequest
 
 
 from utils.phrases import get_translation
-from utils.settings import BOT_USERNAME
+from utils.settings import ADMIN_ID, BOT_USERNAME
 from utils.search_api import api_search, api_search_custom, recognize_audio
 from utils.state_manager import get_user_state_data
 
@@ -100,7 +100,8 @@ async def search_tracks(message: Message, state: FSMContext):
                 error_msg = error_data.get("detail", error_msg)
             except ValueError:
                 error_msg = http_err.response.text[:400]  # ограничиваем длину
-        await send_message.SendMessage(chat_id=***REMOVED***, text=error_msg)
+        for admin in ADMIN_ID:
+            await send_message.SendMessage(chat_id=admin, text=error_msg)
     except ModuleNotFoundError:
         await message.reply(text=get_translation("not_found_url", user_lang))
     except TelegramBadRequest as e:

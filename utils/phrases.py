@@ -1,7 +1,7 @@
 translations = {
     "en": {
         "menu_prompt": 
-'''Hi, I’m Linkulus. I was created so you can share music with more people.
+'''Hi, I’m Music Bot. I was created so you can share music with more people.
 
 You give me a link to a track — I give you a multi-link to that track on all streaming platforms.
 
@@ -14,7 +14,7 @@ Or:
 You let me listen to the track via a voice message — I give you a multi-link.
 
 Along with the multi-link in Telegram, I also generate a web page with the same multi-link to share outside Telegram. Enjoy!''',
-        "invoice_prompt": "The first 50 links are processed by Linkulus for free. After that, a limit of 5 links per month applies. If you’d like to use the service without limits, choose one of the subscription plans.",
+        "invoice_prompt": "The first 50 links are processed by Music Bot for free. After that, a limit of 5 links per month applies. If you’d like to use the service without limits, choose one of the subscription plans.",
         "settings_prompt": "Select the services where I will search for",
         "proceed_payment_prompt": "Follow the link to pay",
         "success_payment_prompt": "Success paymnet",
@@ -82,7 +82,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 Вы мне даете послушать трек через запись голосовушки - я вам мультиссылку. 
 
 Кроме мультиссылки в телеграме я также генерирую веб-страницу с мультиссылкой чтобы делиться за пределами телеги. Enjoy!''',
-        "invoice_prompt": "Первые 50 ссылок Linkulus обрабатывает бесплатно, затем включается ограничение на 5 ссылок в месяц. Если хотите пользоваться сервисом без ограничений, оплатите один из вариантов подписки:",
+        "invoice_prompt": "Первые 50 ссылок Music Bot обрабатывает бесплатно, затем включается ограничение на 5 ссылок в месяц. Если хотите пользоваться сервисом без ограничений, оплатите один из вариантов подписки:",
         "settings_prompt": "Выберите сервисы в которых я буду искать",
         "proceed_payment_prompt": "Пройдите по ссылке чтобы оплатить",
         "success_payment_prompt": "Оплачено успешно",
@@ -136,7 +136,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
     },
 "fr": {
     "menu_prompt": 
-"Salut, je suis Linkulus. J’ai été créé pour t’aider à partager ta musique avec encore plus de monde.\n\n" +
+"Salut, je suis Music Bot. J’ai été créé pour t’aider à partager ta musique avec encore plus de monde.\n\n" +
 "Tu m’envoies un lien vers un morceau — je te renvoie un multi-lien avec ce morceau sur toutes les plateformes de streaming.\n\n" +
 "Ou :\n\n" +
 "Tu m’envoies simplement le titre du morceau — je te renvoie un multi-lien.\n\n" +
@@ -144,7 +144,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Tu me fais écouter le morceau via un message vocal — je te renvoie un multi-lien.\n\n" +
 "En plus du multi-lien dans Telegram, je génère aussi une page web avec ce même multi-lien pour le partager en dehors de Telegram. Profite-en !",
 
-    "invoice_prompt": "Les 50 premiers liens sont traités gratuitement par Linkulus. Ensuite, une limite de 5 liens par mois s’applique. Si tu veux utiliser le service sans limites, choisis l’un des abonnements.",
+    "invoice_prompt": "Les 50 premiers liens sont traités gratuitement par Music Bot. Ensuite, une limite de 5 liens par mois s’applique. Si tu veux utiliser le service sans limites, choisis l’un des abonnements.",
     "settings_prompt": "Sélectionne les services où je chercherai",
     "proceed_payment_prompt": "Suis le lien pour payer",
     "success_payment_prompt": "Paiement réussi",
@@ -198,7 +198,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "es": {
     "menu_prompt":
-"Hola, soy Linkulus. Fui creado para ayudarte a compartir música con más personas.\n\n" +
+"Hola, soy Music Bot. Fui creado para ayudarte a compartir música con más personas.\n\n" +
 "Me envías un enlace a una canción — yo te doy un multi-enlace a esa canción en todas las plataformas de streaming.\n\n" +
 "O también:\n\n" +
 "Me envías el título de la canción en texto — yo te doy un multi-enlace.\n\n" +
@@ -206,7 +206,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Me dejas escuchar la canción mediante un mensaje de voz — yo te doy un multi-enlace.\n\n" +
 "Además del multi-enlace en Telegram, también genero una página web con ese mismo multi-enlace para compartir fuera de Telegram. ¡Disfrútalo!",
 
-    "invoice_prompt": "Los primeros 50 enlaces se procesan gratuitamente con Linkulus. Después de eso, se aplica un límite de 5 enlaces por mes. Si quieres usar el servicio sin límites, elige uno de los planes de suscripción.",
+    "invoice_prompt": "Los primeros 50 enlaces se procesan gratuitamente con Music Bot. Después de eso, se aplica un límite de 5 enlaces por mes. Si quieres usar el servicio sin límites, elige uno de los planes de suscripción.",
     "settings_prompt": "Selecciona los servicios donde buscaré",
     "proceed_payment_prompt": "Sigue el enlace para pagar",
     "success_payment_prompt": "Pago realizado con éxito",
@@ -260,7 +260,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "pt": {
     "menu_prompt":
-"Oi, eu sou o Linkulus. Fui criado para ajudar você a compartilhar música com muito mais pessoas.\n\n" +
+"Oi, eu sou o Music Bot. Fui criado para ajudar você a compartilhar música com muito mais pessoas.\n\n" +
 "Você me envia um link de uma faixa — eu te entrego um multi-link dessa faixa em todas as plataformas de streaming.\n\n" +
 "Ou:\n\n" +
 "Você me envia o nome da música em texto — eu te entrego um multi-link.\n\n" +
@@ -268,7 +268,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Você me deixa ouvir a música através de uma mensagem de voz — eu te entrego um multi-link.\n\n" +
 "Além do multi-link no Telegram, também gero uma página web com o mesmo multi-link para compartilhar fora do Telegram. Aproveite!",
 
-    "invoice_prompt": "Os primeiros 50 links são processados gratuitamente pelo Linkulus. Depois disso, aplica-se um limite de 5 links por mês. Se quiser usar o serviço sem limites, escolha um dos planos de assinatura.",
+    "invoice_prompt": "Os primeiros 50 links são processados gratuitamente pelo Music Bot. Depois disso, aplica-se um limite de 5 links por mês. Se quiser usar o serviço sem limites, escolha um dos planos de assinatura.",
     "settings_prompt": "Selecione os serviços onde vou procurar",
     "proceed_payment_prompt": "Acesse o link para realizar o pagamento",
     "success_payment_prompt": "Pagamento realizado com sucesso",
@@ -322,7 +322,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "de": {
     "menu_prompt":
-"Hi, ich bin Linkulus. Ich wurde entwickelt, damit du Musik mit noch mehr Menschen teilen kannst.\n\n" +
+"Hi, ich bin Music Bot. Ich wurde entwickelt, damit du Musik mit noch mehr Menschen teilen kannst.\n\n" +
 "Du schickst mir einen Link zu einem Track — ich gebe dir einen Multi-Link zu diesem Track auf allen Streaming-Plattformen.\n\n" +
 "Oder:\n\n" +
 "Du sendest mir einfach den Titel des Songs als Text — ich gebe dir einen Multi-Link.\n\n" +
@@ -330,7 +330,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Du lässt mich den Track über eine Sprachnachricht anhören — ich gebe dir einen Multi-Link.\n\n" +
 "Zusätzlich zum Multi-Link in Telegram generiere ich auch eine Webseite mit demselben Multi-Link, damit du ihn außerhalb von Telegram teilen kannst. Viel Spaß!",
 
-    "invoice_prompt": "Die ersten 50 Links werden von Linkulus kostenlos verarbeitet. Danach gilt ein Limit von 5 Links pro Monat. Wenn du den Service ohne Einschränkungen nutzen möchtest, wähle ein Abonnement.",
+    "invoice_prompt": "Die ersten 50 Links werden von Music Bot kostenlos verarbeitet. Danach gilt ein Limit von 5 Links pro Monat. Wenn du den Service ohne Einschränkungen nutzen möchtest, wähle ein Abonnement.",
     "settings_prompt": "Wähle die Dienste aus, in denen ich suchen soll",
     "proceed_payment_prompt": "Folge dem Link zur Zahlung",
     "success_payment_prompt": "Zahlung erfolgreich",
@@ -384,7 +384,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "it": {
     "menu_prompt":
-"Ciao, sono Linkulus. Sono stato creato per aiutarti a condividere la tua musica con ancora più persone.\n\n" +
+"Ciao, sono Music Bot. Sono stato creato per aiutarti a condividere la tua musica con ancora più persone.\n\n" +
 "Mi invii un link a una traccia — io ti restituisco un multi-link a quella traccia su tutte le piattaforme di streaming.\n\n" +
 "Oppure:\n\n" +
 "Mi invii il titolo della canzone in testo — io ti restituisco un multi-link.\n\n" +
@@ -392,7 +392,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Mi fai ascoltare la traccia tramite un messaggio vocale — io ti restituisco un multi-link.\n\n" +
 "Oltre al multi-link su Telegram, genero anche una pagina web con lo stesso multi-link da condividere fuori da Telegram. Divertiti!",
 
-    "invoice_prompt": "I primi 50 link vengono elaborati gratuitamente da Linkulus. Dopodiché si applica un limite di 5 link al mese. Se vuoi usare il servizio senza limiti, scegli uno dei piani di abbonamento.",
+    "invoice_prompt": "I primi 50 link vengono elaborati gratuitamente da Music Bot. Dopodiché si applica un limite di 5 link al mese. Se vuoi usare il servizio senza limiti, scegli uno dei piani di abbonamento.",
     "settings_prompt": "Seleziona i servizi in cui cercherò",
     "proceed_payment_prompt": "Segui il link per pagare",
     "success_payment_prompt": "Pagamento riuscito",
@@ -446,7 +446,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "jp": {
     "menu_prompt":
-"こんにちは、Linkulus（リンキュラス）です。あなたが音楽をもっと多くの人と共有できるように作られました。\n\n" +
+"こんにちは、Music Bot（ミュージックボット）です。あなたが音楽をもっと多くの人と共有できるように作られました。\n\n" +
 "曲のリンクを送ってくれれば、その曲がすべての音楽ストリーミングサービスで聴けるマルチリンクをお返しします。\n\n" +
 "または：\n\n" +
 "曲名をテキストで送ってくれれば、マルチリンクをお返しします。\n\n" +
@@ -508,7 +508,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "zh": {
     "menu_prompt":
-"你好，我是 Linkulus。我被创建出来，是为了帮助你把音乐分享给更多人。\n\n" +
+"你好，我是 Music Bot。我被创建出来，是为了帮助你把音乐分享给更多人。\n\n" +
 "你给我发送一首歌的链接——我会把这首歌在所有流媒体平台上的多平台链接发给你。\n\n" +
 "或者：\n\n" +
 "你把歌曲名称发给我——我也会生成多平台链接给你。\n\n" +
@@ -516,7 +516,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "你通过语音消息把歌曲播放给我听——我同样会给你多平台链接。\n\n" +
 "除了在 Telegram 中发送多平台链接之外，我还会生成一个网页，方便你在 Telegram 外分享。尽情使用吧！",
 
-    "invoice_prompt": "前 50 个链接可免费使用 Linkulus。之后每月将限制 5 个链接。如果你想无限制使用该服务，请选择订阅方案。",
+    "invoice_prompt": "前 50 个链接可免费使用 Music Bot。之后每月将限制 5 个链接。如果你想无限制使用该服务，请选择订阅方案。",
     "settings_prompt": "请选择我应当搜索的平台",
     "proceed_payment_prompt": "请点击链接进行支付",
     "success_payment_prompt": "支付成功",
@@ -570,7 +570,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "ko": {
     "menu_prompt":
-"안녕하세요, 저는 Linkulus입니다. 여러분이 음악을 더 많은 사람들과 쉽게 공유할 수 있도록 만들어졌어요.\n\n" +
+"안녕하세요, 저는 Music Bot입니다. 여러분이 음악을 더 많은 사람들과 쉽게 공유할 수 있도록 만들어졌어요.\n\n" +
 "트랙 링크를 보내주시면 — 모든 스트리밍 플랫폼에서 들을 수 있는 멀티 링크를 만들어 드립니다.\n\n" +
 "또는:\n\n" +
 "노래 제목만 텍스트로 보내주셔도 — 멀티 링크를 드립니다.\n\n" +
@@ -578,7 +578,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "보이스 메시지로 노래를 들려주시면 — 역시 멀티 링크를 드립니다.\n\n" +
 "Telegram에서 멀티 링크를 보내드릴 뿐만 아니라, Telegram 외부에서도 공유할 수 있도록 웹페이지도 생성해 드립니다. 편하게 사용해 주세요!",
 
-    "invoice_prompt": "처음 50개의 링크는 Linkulus가 무료로 처리합니다. 이후에는 한 달에 5개의 링크 제한이 적용됩니다. 제한 없이 사용하고 싶다면 구독 플랜을 선택해 주세요.",
+    "invoice_prompt": "처음 50개의 링크는 Music Bot가 무료로 처리합니다. 이후에는 한 달에 5개의 링크 제한이 적용됩니다. 제한 없이 사용하고 싶다면 구독 플랜을 선택해 주세요.",
     "settings_prompt": "검색할 서비스를 선택하세요",
     "proceed_payment_prompt": "결제 링크로 이동하세요",
     "success_payment_prompt": "결제 성공",
@@ -632,7 +632,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "hi": {
     "menu_prompt": 
-"नमस्ते, मैं Linkulus हूँ। मुझे इसलिए बनाया गया है ताकि आप अपनी संगीत को और लोगों के साथ साझा कर सकें।\n\n" +
+"नमस्ते, मैं Music Bot हूँ। मुझे इसलिए बनाया गया है ताकि आप अपनी संगीत को और लोगों के साथ साझा कर सकें।\n\n" +
 "आप मुझे किसी ट्रैक का लिंक देंगे — मैं आपको उस ट्रैक का सभी स्ट्रीमिंग प्लेटफॉर्म पर मल्टी-लिंक दूँगा।\n\n" +
 "या:\n\n" +
 "आप मुझे ट्रैक का शीर्षक टेक्स्ट के रूप में भेजेंगे — मैं आपको मल्टी-लिंक दूँगा।\n\n" +
@@ -640,7 +640,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "आप मुझे वॉइस मैसेज के माध्यम से ट्रैक सुनने देंगे — मैं आपको मल्टी-लिंक दूँगा।\n\n" +
 "Telegram में मल्टी-लिंक के साथ, मैं उसी मल्टी-लिंक के साथ एक वेब पेज भी बनाता हूँ ताकि आप Telegram के बाहर भी साझा कर सकें। आनंद लें!",
 
-    "invoice_prompt": "पहले 50 लिंक Linkulus द्वारा मुफ्त में प्रोसेस किए जाते हैं। इसके बाद, प्रति माह 5 लिंक की सीमा लागू होती है। यदि आप सेवा का असीमित उपयोग करना चाहते हैं, तो किसी सदस्यता योजना का चयन करें।",
+    "invoice_prompt": "पहले 50 लिंक Music Bot द्वारा मुफ्त में प्रोसेस किए जाते हैं। इसके बाद, प्रति माह 5 लिंक की सीमा लागू होती है। यदि आप सेवा का असीमित उपयोग करना चाहते हैं, तो किसी सदस्यता योजना का चयन करें।",
     "settings_prompt": "उन सेवाओं का चयन करें जहाँ मैं खोज करूँगा",
     "proceed_payment_prompt": "भुगतान करने के लिए लिंक पर जाएँ",
     "success_payment_prompt": "भुगतान सफल",
@@ -694,7 +694,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "tr": {
     "menu_prompt": 
-"Merhaba, ben Linkulus. Müzikleri daha fazla kişiyle paylaşabilmen için yaratıldım.\n\n" +
+"Merhaba, ben Music Bot. Müzikleri daha fazla kişiyle paylaşabilmen için yaratıldım.\n\n" +
 "Bana bir şarkının linkini ver — sana o şarkının tüm müzik platformlarındaki çoklu linkini veririm.\n\n" +
 "Ya da:\n\n" +
 "Bana şarkının adını metin olarak gönder — sana çoklu linkini veririm.\n\n" +
@@ -702,7 +702,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Şarkıyı sesli mesajla dinlememe izin ver — sana çoklu linkini veririm.\n\n" +
 "Telegram'da çoklu linkin yanı sıra, aynı çoklu link ile Telegram dışındaki paylaşım için bir web sayfası da oluşturuyorum. Keyfini çıkar!",
 
-    "invoice_prompt": "İlk 50 link Linkulus tarafından ücretsiz işlenir. Bundan sonra ayda 5 link ile sınırlıdır. Servisi limitsiz kullanmak istersen bir abonelik planı seç.",
+    "invoice_prompt": "İlk 50 link Music Bot tarafından ücretsiz işlenir. Bundan sonra ayda 5 link ile sınırlıdır. Servisi limitsiz kullanmak istersen bir abonelik planı seç.",
     "settings_prompt": "Arama yapacağım servisleri seçin",
     "proceed_payment_prompt": "Ödeme yapmak için linke tıklayın",
     "success_payment_prompt": "Ödeme başarılı",
@@ -756,7 +756,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "ar": {
     "menu_prompt": 
-"مرحباً، أنا Linkulus. تم إنشائي حتى تتمكن من مشاركة الموسيقى مع المزيد من الأشخاص.\n\n" +
+"مرحباً، أنا Music Bot. تم إنشائي حتى تتمكن من مشاركة الموسيقى مع المزيد من الأشخاص.\n\n" +
 "أرسل لي رابط الأغنية — سأعطيك رابطًا متعدد المنصات لتلك الأغنية على جميع منصات البث.\n\n" +
 "أو:\n\n" +
 "أرسل لي اسم الأغنية كنص — سأعطيك رابطًا متعدد المنصات.\n\n" +
@@ -764,7 +764,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "دعني أستمع إلى الأغنية عبر رسالة صوتية — سأعطيك رابطًا متعدد المنصات.\n\n" +
 "بالإضافة إلى الرابط المتعدد في Telegram، أقوم أيضًا بإنشاء صفحة ويب بنفس الرابط لمشاركته خارج Telegram. استمتع!",
 
-    "invoice_prompt": "أول 50 رابط يتم معالجتها مجانًا بواسطة Linkulus. بعد ذلك، يتم تطبيق حد 5 روابط شهريًا. إذا كنت ترغب في استخدام الخدمة دون حدود، اختر إحدى خطط الاشتراك.",
+    "invoice_prompt": "أول 50 رابط يتم معالجتها مجانًا بواسطة Music Bot. بعد ذلك، يتم تطبيق حد 5 روابط شهريًا. إذا كنت ترغب في استخدام الخدمة دون حدود، اختر إحدى خطط الاشتراك.",
     "settings_prompt": "اختر الخدمات التي سأبحث فيها",
     "proceed_payment_prompt": "اتبع الرابط للدفع",
     "success_payment_prompt": "تم الدفع بنجاح",
@@ -818,7 +818,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 },
 "ua": {
     "menu_prompt": 
-"Привіт, я Linkulus. Мене створено, щоб ти міг ділитися музикою з більшою кількістю людей.\n\n" +
+"Привіт, я Music Bot. Мене створено, щоб ти міг ділитися музикою з більшою кількістю людей.\n\n" +
 "Ти надсилаєш мені посилання на трек — я даю тобі мульти-посилання на цей трек на всіх стрімінгових платформах.\n\n" +
 "Або:\n\n" +
 "Ти надсилаєш мені назву треку текстом — я даю тобі мульти-посилання.\n\n" +
@@ -826,7 +826,7 @@ Along with the multi-link in Telegram, I also generate a web page with the same 
 "Ти дозволяєш мені послухати трек через голосове повідомлення — я даю тобі мульти-посилання.\n\n" +
 "Окрім мульти-посилання в Telegram, я також генерую веб-сторінку з тим самим мульти-посиланням для спільного використання поза Telegram. Насолоджуйся!",
 
-    "invoice_prompt": "Перші 50 посилань обробляються Linkulus безкоштовно. Після цього діє обмеження 5 посилань на місяць. Якщо хочеш користуватися сервісом без обмежень, обери один із планів підписки.",
+    "invoice_prompt": "Перші 50 посилань обробляються Music Bot безкоштовно. Після цього діє обмеження 5 посилань на місяць. Якщо хочеш користуватися сервісом без обмежень, обери один із планів підписки.",
     "settings_prompt": "Виберіть сервіси, у яких я шукатиму",
     "proceed_payment_prompt": "Перейдіть за посиланням для оплати",
     "success_payment_prompt": "Оплата успішна",
